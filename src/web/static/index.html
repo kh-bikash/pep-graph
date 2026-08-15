@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEP-Graph | Knowledge Engine</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <!-- D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <h1 class="project-name">PEP-Graph</h1>
+                    <p class="subtitle">Python Concurrency Evolution Knowledge Engine</p>
+                </div>
+                
+                <div class="stats-bar" id="stats-bar">
+                    <span class="stat"><span id="stat-peps">0</span> PEPs</span>
+                    <span class="stat-divider">•</span>
+                    <span class="stat"><span id="stat-relations">0</span> Relationships</span>
+                    <span class="stat-divider">•</span>
+                    <span class="stat"><span id="stat-entities">0</span> Entities</span>
+                </div>
+            </div>
+            
+            <nav class="tabs">
+                <button class="tab-btn active" data-view="explorer">Knowledge Explorer</button>
+                <button class="tab-btn" data-view="timeline">Evolution Timeline</button>
+                <button class="tab-btn" data-view="analyzer">Idea Analyzer</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- View 1: Knowledge Explorer -->
+            <section id="view-explorer" class="view-section active">
+                <div class="explorer-layout">
+                    <div class="graph-container" id="graph-container">
+                        <!-- D3 SVG will be injected here -->
+                    </div>
+                    
+                    <div class="explorer-controls">
+                        <div class="legend-panel card">
+                            <h3>Entity Types</h3>
+                            <div class="filter-list" id="entity-filters">
+                                <label class="filter-item">
+                                    <input type="checkbox" value="Proposal" checked>
+                                    <span class="color-dot type-proposal"></span>
+                                    Proposal (PEP)
+                                </label>
+                                <label class="filter-item">
+                                    <input type="checkbox" value="Mechanism" checked>
+                                    <span class="color-dot type-mechanism"></span>
+                                    Mechanism
+                                </label>
+                                <label class="filter-item">
+                                    <input type="checkbox" value="Invariant" checked>
+                                    <span class="color-dot type-invariant"></span>
+                                    Invariant
+                                </label>
+                                <label class="filter-item">
+                                    <input type="checkbox" value="Objection" checked>
+                                    <span class="color-dot type-objection"></span>
+                                    Objection
+                                </label>
+                                <label class="filter-item">
+                                    <input type="checkbox" value="RejectedAlternative" checked>
+                                    <span class="color-dot type-rejected"></span>
+                                    Rejected Alternative
+                                </label>
+                                <label class="filter-item">
+                                    <input type="checkbox" value="TradeOff" checked>
+                                    <span class="color-dot type-tradeoff"></span>
+                                    TradeOff
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="details-panel card" id="node-details">
+                            <div class="details-empty">Select a node to view details</div>
+                            <div class="details-content hidden">
+                                <h2 id="detail-title" class="detail-title"></h2>
+                                <span id="detail-type" class="badge"></span>
+                                <div id="detail-description" class="detail-desc"></div>
+                                
+                                <div class="detail-section">
+                                    <h4>Properties</h4>
+                                    <ul id="detail-props" class="prop-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Evolution Timeline -->
+            <section id="view-timeline" class="view-section">
+                <div class="timeline-container" id="timeline-container">
+                    <div class="timeline-scroll-area">
+                        <div class="era-bands" id="era-bands"></div>
+                        <div class="timeline-track" id="timeline-track"></div>
+                        <svg class="timeline-connections" id="timeline-connections"></svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: Idea Analyzer -->
+            <section id="view-analyzer" class="view-section">
+                <div class="analyzer-layout">
+                    <div class="analyzer-input card">
+                        <h2>Propose Language Change</h2>
+                        <p class="text-secondary">Enter your proposed Python language idea below to assess its feasibility against historical design precedents.</p>
+                        
+                        <div class="example-prompts">
+                            <button class="prompt-btn" data-prompt="I want to add implicit async detection so functions automatically become async if they contain an I/O call">Example 1</button>
+                            <button class="prompt-btn" data-prompt="I want to propose a new syntax for structured concurrency using a with-parallel block">Example 2</button>
+                            <button class="prompt-btn" data-prompt="I want to remove the GIL entirely and use a different garbage collection strategy">Example 3</button>
+                        </div>
+                        
+                        <textarea id="idea-input" placeholder="Describe your language idea here..."></textarea>
+                        
+                        <button id="analyze-btn" class="btn btn-primary">
+                            <span class="btn-text">Analyze Idea</span>
+                            <span class="btn-loader hidden"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="analyzer-results" id="analyzer-results">
+                        <div class="results-empty card">
+                            <p>Submit an idea to see the analysis dossier.</p>
+                        </div>
+                        
+                        <div class="dossier-content hidden">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    
+    <!-- Tooltip -->
+    <div id="graph-tooltip" class="tooltip hidden"></div>
+    
+    <!-- Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- App Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

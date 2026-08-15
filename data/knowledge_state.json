@@ -1,0 +1,6062 @@
+{
+  "metadata": {
+    "node_count": 106,
+    "edge_count": 149,
+    "entity_type_counts": {
+      "proposal": 16,
+      "mechanism": 50,
+      "invariant": 5,
+      "objection": 23,
+      "rejected_alternative": 11,
+      "tradeoff": 1
+    },
+    "built_at": "2026-08-15T15:35:22.435870"
+  },
+  "nodes": [
+    {
+      "id": "pep_255",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 255,
+        "title": "Simple Generators",
+        "status": "Final",
+        "authors": [
+          "Neil Schemenauer <nas@arctrix.com>",
+          "Tim Peters <tim.peters@gmail.com>",
+          "Magnus Lie Hetland <magnus@hetland.org>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "2.2",
+        "year": 2001,
+        "created_date": "18-May-2001",
+        "era": "generators",
+        "abstract": "This PEP introduces the concept of generators to Python, as well as a new\nstatement used in conjunction with them, the ``yield`` statement.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [
+          234
+        ],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_679816d87c",
+      "type": "mechanism",
+      "properties": {
+        "name": "yield statement",
+        "mechanism_type": "syntax",
+        "description": "Introduces yield keyword for generators",
+        "introduced_in": 255
+      }
+    },
+    {
+      "id": "mech_5fb3fc912b",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator functions",
+        "mechanism_type": "syntax",
+        "description": "Functions that use yield to produce a series of values",
+        "introduced_in": 255
+      }
+    },
+    {
+      "id": "mech_3fb7b1d9a1",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator iterator protocol",
+        "mechanism_type": "protocol",
+        "description": "Protocol for iterating over generators",
+        "introduced_in": 255
+      }
+    },
+    {
+      "id": "inv_2ae0514924",
+      "type": "invariant",
+      "properties": {
+        "name": "Simplicity",
+        "description": "Protecting Simplicity"
+      }
+    },
+    {
+      "id": "pep_342",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 342,
+        "title": "Coroutines via Enhanced Generators",
+        "status": "Final",
+        "authors": [
+          "Guido van Rossum",
+          "Phillip J. Eby"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "2.5",
+        "year": 2005,
+        "created_date": "10-May-2005",
+        "era": "generators",
+        "abstract": "",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_ad70b0fece",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator.send()",
+        "mechanism_type": "protocol",
+        "description": "Send values into a generator",
+        "introduced_in": 342
+      }
+    },
+    {
+      "id": "mech_5ae6e5cd63",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator.throw()",
+        "mechanism_type": "protocol",
+        "description": "Throw exception inside generator",
+        "introduced_in": 342
+      }
+    },
+    {
+      "id": "mech_8d6084bce3",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator.close()",
+        "mechanism_type": "protocol",
+        "description": "Terminate generator",
+        "introduced_in": 342
+      }
+    },
+    {
+      "id": "mech_c0941190f2",
+      "type": "mechanism",
+      "properties": {
+        "name": "yield as expression",
+        "mechanism_type": "syntax",
+        "description": "yield can be used as an expression yielding a value",
+        "introduced_in": 342
+      }
+    },
+    {
+      "id": "obj_c2517d1a4d",
+      "type": "objection",
+      "properties": {
+        "description": "Discussion on python-dev has revealed some open issues.  I list them here, with\nmy preferred resolution and its motivation.  The PEP as currently written\nreflects this preferred resolution.",
+        "source_pep": 342,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_d7c6a92bb1",
+      "type": "objection",
+      "properties": {
+        "description": "1. What exception should be raised by ``close()`` when the generator yields\n   another value as a response to the ``GeneratorExit`` exception?",
+        "source_pep": 342,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_116715fd08",
+      "type": "objection",
+      "properties": {
+        "description": "I originally chose ``TypeError`` because it represents gross misbehavior of\n   the generator function, which should be fixed by changing the code.  But the\n   ``with_template`` decorator class in :pep:`343` uses ``RuntimeError`` for\n   similar offenses.  Arguably they should all use the same exception.  I'd\n   rather not introduce a new exception class just for this purpose, since it's\n   not an exception that I want people to catch: I want it to turn into a\n   traceback which is seen by the pro",
+        "source_pep": 342,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_380",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 380,
+        "title": "Syntax for Delegating to a Subgenerator",
+        "status": "Final",
+        "authors": [
+          "Gregory Ewing <greg.ewing@canterbury.ac.nz>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.3",
+        "year": 2009,
+        "created_date": "13-Feb-2009",
+        "era": "coroutines",
+        "abstract": "A syntax is proposed for a generator to delegate part of its\noperations to another generator.  This allows a section of code\ncontaining 'yield' to be factored out and placed in another generator.\nAdditionally, the subgenerator is allowed to return with a value, and\nthe value is made available to the delegating generator.\n\nThe new syntax also opens up some opportunities for optimisation when\none generator re-yields values produced by another.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": "https://mail.python.org/pipermail/python-dev/2011-June/112010.html"
+      }
+    },
+    {
+      "id": "mech_2366cd6311",
+      "type": "mechanism",
+      "properties": {
+        "name": "yield from expression",
+        "mechanism_type": "syntax",
+        "description": "Syntax to delegate to a subgenerator",
+        "introduced_in": 380
+      }
+    },
+    {
+      "id": "mech_868562accb",
+      "type": "mechanism",
+      "properties": {
+        "name": "generator delegation",
+        "mechanism_type": "protocol",
+        "description": "Delegating operations to a subgenerator",
+        "introduced_in": 380
+      }
+    },
+    {
+      "id": "mech_af1271272d",
+      "type": "mechanism",
+      "properties": {
+        "name": "return value from generators",
+        "mechanism_type": "syntax",
+        "description": "Allow generators to return a value",
+        "introduced_in": 380
+      }
+    },
+    {
+      "id": "inv_0bb014549a",
+      "type": "invariant",
+      "properties": {
+        "name": "Explicit is Better",
+        "description": "Protecting Explicit is Better"
+      }
+    },
+    {
+      "id": "obj_79ae388375",
+      "type": "objection",
+      "properties": {
+        "description": "Some ideas were discussed but rejected.",
+        "source_pep": 380,
+        "source_section": "Rejected Ideas",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_dc4a7b18bd",
+      "type": "objection",
+      "properties": {
+        "description": "Resolution: Outside the scope of the proposal. Such generators should\nnot be used with ``yield from``.",
+        "source_pep": 380,
+        "source_section": "Rejected Ideas",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_abb50073c7",
+      "type": "objection",
+      "properties": {
+        "description": "Resolution: This usage of close() and GeneratorExit would be\nincompatible with their current role as a bail-out and clean-up\nmechanism.  It would require that when closing a delegating generator,\nafter the subgenerator is closed, the delegating generator be resumed\ninstead of re-raising GeneratorExit.  But this is not acceptable,\nbecause it would fail to ensure that the delegating generator is\nfinalised properly in the case where close() is being called for\ncleanup purposes.",
+        "source_pep": 380,
+        "source_section": "Rejected Ideas",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_c1da4c9fc0",
+      "type": "objection",
+      "properties": {
+        "description": "Suggestion: If ``close()`` is not to return a value, then raise an\nexception if StopIteration with a non-None value occurs.",
+        "source_pep": 380,
+        "source_section": "Rejected Ideas",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_7043ea7601",
+      "type": "objection",
+      "properties": {
+        "description": "Resolution: No clear reason to do so. Ignoring a return value is not\nconsidered an error anywhere else in Python.",
+        "source_pep": 380,
+        "source_section": "Rejected Ideas",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "rej_79ae388375",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Some ideas were discussed but rejected.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_d5370330ab",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Suggestion: There should be some way to prevent the initial call to\n__next__(), or substitute it with a send() call with a specified\nvalue, the intention being to support the use of generators wrapped so\nthat the initial __next__() is performed automatically.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_dc4a7b18bd",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Resolution: Outside the scope of the proposal. Such generators should\nnot be used with ``yield from``.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_1420c38c46",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Suggestion: If closing a subiterator raises StopIteration with a\nvalue, return that value from the ``close()`` call to the delegating\ngenerator.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_da1540f4cb",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "The motivation for this feature is so that the end of a stream of\nvalues being sent to a generator can be signalled by closing the\ngenerator.  The generator would catch GeneratorExit, finish its\ncomputation and return a result, which would then become the return\nvalue of the close() call.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_abb50073c7",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Resolution: This usage of close() and GeneratorExit would be\nincompatible with their current role as a bail-out and clean-up\nmechanism.  It would require that when closing a delegating generator,\nafter the subgenerator is closed, the delegating generator be resumed\ninstead of re-raising GeneratorExit.  But this is not acceptable,\nbecause it would fail to ensure that the delegating generator is\nfinalised properly in the case where close() is being called for\ncleanup purposes.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_01de47fb33",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Signalling the end of values to a consumer is better addressed by\nother means, such as sending in a sentinel value or throwing in an\nexception agreed upon by the producer and consumer.  The consumer can\nthen detect the sentinel or exception and respond by finishing its\ncomputation and returning normally.  Such a scheme behaves correctly\nin the presence of delegation.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_c1da4c9fc0",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Suggestion: If ``close()`` is not to return a value, then raise an\nexception if StopIteration with a non-None value occurs.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_7043ea7601",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Resolution: No clear reason to do so. Ignoring a return value is not\nconsidered an error anywhere else in Python.",
+        "reason": "Rejected in Rejected Ideas",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_c243f3dcf0",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "Proposals along similar lines have been made before, some using the\nsyntax ``yield *`` instead of ``yield from``.  While ``yield *`` is\nmore concise, it could be argued that it looks too similar to an\nordinary ``yield`` and the difference might be overlooked when reading\ncode.",
+        "reason": "Rejected in Alternative Proposals",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "rej_0f74f0e013",
+      "type": "rejected_alternative",
+      "properties": {
+        "description": "To the author's knowledge, previous proposals have focused only on\nyielding values, and thereby suffered from the criticism that the\ntwo-line for-loop they replace is not sufficiently tiresome to write\nto justify a new syntax.  By dealing with the full generator protocol,\nthis proposal provides considerably more benefit.",
+        "reason": "Rejected in Alternative Proposals",
+        "source_pep": 380
+      }
+    },
+    {
+      "id": "pep_3148",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 3148,
+        "title": "futures - execute computations asynchronously",
+        "status": "Final",
+        "authors": [
+          "Brian Quinlan <brian@sweetapp.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.2",
+        "year": 2009,
+        "created_date": "16-Oct-2009",
+        "era": "asyncio",
+        "abstract": "This PEP proposes a design for a package that facilitates the\nevaluation of callables using threads and processes.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_604efc08d8",
+      "type": "mechanism",
+      "properties": {
+        "name": "concurrent.futures module",
+        "mechanism_type": "module",
+        "description": "Module for executing computations concurrently",
+        "introduced_in": 3148
+      }
+    },
+    {
+      "id": "mech_7d653e9c5f",
+      "type": "mechanism",
+      "properties": {
+        "name": "ThreadPoolExecutor",
+        "mechanism_type": "module",
+        "description": "Executor using a pool of threads",
+        "introduced_in": 3148
+      }
+    },
+    {
+      "id": "mech_5ce9014549",
+      "type": "mechanism",
+      "properties": {
+        "name": "ProcessPoolExecutor",
+        "mechanism_type": "module",
+        "description": "Executor using a pool of processes",
+        "introduced_in": 3148
+      }
+    },
+    {
+      "id": "mech_3c74010c7d",
+      "type": "mechanism",
+      "properties": {
+        "name": "Future object",
+        "mechanism_type": "module",
+        "description": "Encapsulates the asynchronous execution of a callable",
+        "introduced_in": 3148
+      }
+    },
+    {
+      "id": "obj_9c46eb1fac",
+      "type": "objection",
+      "properties": {
+        "description": "The proposed design does not introduce any changes to Python language\nsyntax or semantics.  Special syntax could be introduced [4]_ to mark\nfunction and method calls as asynchronous.  A proxy result would be\nreturned while the operation is eagerly evaluated asynchronously, and\nexecution would only block if the proxy object were used before the\noperation completed.",
+        "source_pep": 3148,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_3156",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 3156,
+        "title": "Asynchronous IO Support Rebooted: the \"asyncio\" Module",
+        "status": "Final",
+        "authors": [
+          "Guido van Rossum <guido@python.org>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.3",
+        "year": 2012,
+        "created_date": "12-Dec-2012",
+        "era": "asyncio",
+        "abstract": "This is a proposal for asynchronous I/O in Python 3, starting at\nPython 3.3.  Consider this the concrete proposal that is missing from\n:pep:`3153`.  The proposal includes a pluggable event loop, transport and\nprotocol abstractions similar to those in Twisted, and a higher-level\nscheduler based on ``yield from`` (:pep:`380`).  The proposed package\nname is ``asyncio``.",
+        "replaces": [
+          3153
+        ],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": "https://mail.python.org/pipermail/python-dev/2013-November/130419.html"
+      }
+    },
+    {
+      "id": "mech_9b3bb7c7d2",
+      "type": "mechanism",
+      "properties": {
+        "name": "asyncio module",
+        "mechanism_type": "module",
+        "description": "Asynchronous I/O, event loop, coroutines and tasks",
+        "introduced_in": 3156
+      }
+    },
+    {
+      "id": "mech_53364c630c",
+      "type": "mechanism",
+      "properties": {
+        "name": "event loop abstraction",
+        "mechanism_type": "protocol",
+        "description": "Abstraction for async event loops",
+        "introduced_in": 3156
+      }
+    },
+    {
+      "id": "mech_3f894a873b",
+      "type": "mechanism",
+      "properties": {
+        "name": "transports and protocols",
+        "mechanism_type": "protocol",
+        "description": "Networking abstractions",
+        "introduced_in": 3156
+      }
+    },
+    {
+      "id": "mech_6093299678",
+      "type": "mechanism",
+      "properties": {
+        "name": "asyncio.Task",
+        "mechanism_type": "module",
+        "description": "Schedule coroutines concurrently",
+        "introduced_in": 3156
+      }
+    },
+    {
+      "id": "mech_b58cbaedeb",
+      "type": "mechanism",
+      "properties": {
+        "name": "asyncio.Future",
+        "mechanism_type": "module",
+        "description": "Future object for asyncio",
+        "introduced_in": 3156
+      }
+    },
+    {
+      "id": "obj_fa708db800",
+      "type": "objection",
+      "properties": {
+        "description": "- Why do ``create_connection()`` and ``create_datagram_endpoint()``\n  have a ``proto`` argument but not ``create_server()``?  And why are\n  the family, flag, proto arguments for ``getaddrinfo()`` sometimes\n  zero and sometimes named constants (whose value is also zero)?",
+        "source_pep": 3156,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_62d41fc413",
+      "type": "objection",
+      "properties": {
+        "description": "- Do we need another inquiry method to tell whether the loop is in the\n  process of stopping?",
+        "source_pep": 3156,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_b5f8990603",
+      "type": "objection",
+      "properties": {
+        "description": "- Do we need more socket I/O methods, e.g. ``sock_sendto()`` and\n  ``sock_recvfrom()``, and perhaps others like ``pipe_read()``?\n  I guess users can write their own (it's not rocket science).",
+        "source_pep": 3156,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_492",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 492,
+        "title": "Coroutines with async and await syntax",
+        "status": "Final",
+        "authors": [
+          "Yury Selivanov <yury@edgedb.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.5",
+        "year": 2015,
+        "created_date": "09-Apr-2015",
+        "era": "async_native",
+        "abstract": "The growth of Internet and general connectivity has triggered the\nproportionate need for responsive and scalable code.  This proposal\naims to answer that need by making writing explicitly asynchronous,\nconcurrent Python code easier and more Pythonic.\n\nIt is proposed to make *coroutines* a proper standalone concept in\nPython, and introduce new supporting syntax.  The ultimate goal\nis to help establish a common, easily approachable, mental\nmodel of asynchronous programming in Python and make it as close to\nsynchronous programming as possible.\n\nThis PEP assumes that the asynchronous tasks are sch",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_9b501ae67a",
+      "type": "mechanism",
+      "properties": {
+        "name": "async def",
+        "mechanism_type": "syntax",
+        "description": "Define native coroutine",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_58dc7f3ffc",
+      "type": "mechanism",
+      "properties": {
+        "name": "await expression",
+        "mechanism_type": "syntax",
+        "description": "Await an awaitable object",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_7615d13367",
+      "type": "mechanism",
+      "properties": {
+        "name": "async for",
+        "mechanism_type": "syntax",
+        "description": "Asynchronous iteration",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_c260489031",
+      "type": "mechanism",
+      "properties": {
+        "name": "async with",
+        "mechanism_type": "syntax",
+        "description": "Asynchronous context managers",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_6ff30aa5c0",
+      "type": "mechanism",
+      "properties": {
+        "name": "native coroutine type",
+        "mechanism_type": "protocol",
+        "description": "Distinct type for coroutines",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_f29a1ae78d",
+      "type": "mechanism",
+      "properties": {
+        "name": "__aiter__",
+        "mechanism_type": "protocol",
+        "description": "Async iterator protocol",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_a11f131a11",
+      "type": "mechanism",
+      "properties": {
+        "name": "__anext__",
+        "mechanism_type": "protocol",
+        "description": "Async iterator protocol",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_bac8647ff9",
+      "type": "mechanism",
+      "properties": {
+        "name": "__aenter__",
+        "mechanism_type": "protocol",
+        "description": "Async context manager protocol",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "mech_5351ba2757",
+      "type": "mechanism",
+      "properties": {
+        "name": "__aexit__",
+        "mechanism_type": "protocol",
+        "description": "Async context manager protocol",
+        "introduced_in": 492
+      }
+    },
+    {
+      "id": "pep_525",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 525,
+        "title": "Asynchronous Generators",
+        "status": "Final",
+        "authors": [
+          "Yury Selivanov <yury@edgedb.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.6",
+        "year": 2016,
+        "created_date": "28-Jul-2016",
+        "era": "async_native",
+        "abstract": ":pep:`492` introduced support for native coroutines and ``async``/``await``\nsyntax to Python 3.5.  It is proposed here to extend Python's\nasynchronous capabilities by adding support for\n*asynchronous generators*.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_d18c500863",
+      "type": "mechanism",
+      "properties": {
+        "name": "async generator functions",
+        "mechanism_type": "syntax",
+        "description": "Yield inside async def",
+        "introduced_in": 525
+      }
+    },
+    {
+      "id": "mech_c85efe66f0",
+      "type": "mechanism",
+      "properties": {
+        "name": "sys.set_asyncgen_hooks",
+        "mechanism_type": "module",
+        "description": "Hooks for async generator finalization",
+        "introduced_in": 525
+      }
+    },
+    {
+      "id": "inv_071aa09ed2",
+      "type": "invariant",
+      "properties": {
+        "name": "Backwards Compatibility",
+        "description": "Protecting Backwards Compatibility"
+      }
+    },
+    {
+      "id": "pep_530",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 530,
+        "title": "Asynchronous Comprehensions",
+        "status": "Final",
+        "authors": [
+          "Yury Selivanov <yury@edgedb.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.6",
+        "year": 2016,
+        "created_date": "03-Sep-2016",
+        "era": "async_native",
+        "abstract": ":pep:`492` and :pep:`525` introduce support for native coroutines and\nasynchronous generators using ``async`` / ``await`` syntax.  This PEP\nproposes to add asynchronous versions of list, set, dict comprehensions\nand generator expressions.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_048c12ab35",
+      "type": "mechanism",
+      "properties": {
+        "name": "async comprehensions",
+        "mechanism_type": "syntax",
+        "description": "async for in comprehensions",
+        "introduced_in": 530
+      }
+    },
+    {
+      "id": "pep_567",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 567,
+        "title": "Context Variables",
+        "status": "Final",
+        "authors": [
+          "Yury Selivanov <yury@edgedb.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.7",
+        "year": 2017,
+        "created_date": "12-Dec-2017",
+        "era": "async_native",
+        "abstract": "This PEP proposes a new ``contextvars`` module and a set of new\nCPython C APIs to support context variables.  This concept is\nsimilar to thread-local storage (TLS), but, unlike TLS, it also allows\ncorrectly keeping track of values per asynchronous task, e.g.\n``asyncio.Task``.\n\nThis proposal is a simplified version of :pep:`550`.  The key\ndifference is that this PEP is concerned only with solving the case\nfor asynchronous tasks, not for generators.  There are no proposed\nmodifications to any built-in types or to the interpreter.\n\nThis proposal is not strictly related to Python Context Managers.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_9a59eab6d8",
+      "type": "mechanism",
+      "properties": {
+        "name": "contextvars module",
+        "mechanism_type": "module",
+        "description": "Context variables",
+        "introduced_in": 567
+      }
+    },
+    {
+      "id": "mech_8bc8d0406b",
+      "type": "mechanism",
+      "properties": {
+        "name": "ContextVar",
+        "mechanism_type": "module",
+        "description": "Context variable type",
+        "introduced_in": 567
+      }
+    },
+    {
+      "id": "mech_ea7792a26f",
+      "type": "mechanism",
+      "properties": {
+        "name": "Context",
+        "mechanism_type": "module",
+        "description": "Context mapping",
+        "introduced_in": 567
+      }
+    },
+    {
+      "id": "mech_db9da33826",
+      "type": "mechanism",
+      "properties": {
+        "name": "copy_context()",
+        "mechanism_type": "module",
+        "description": "Copy current context",
+        "introduced_in": 567
+      }
+    },
+    {
+      "id": "pep_3153",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 3153,
+        "title": "Asynchronous IO support",
+        "status": "Superseded",
+        "authors": [
+          "Laurens Van Houtven <_@lvh.cc>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "",
+        "year": 2011,
+        "created_date": "29-May-2011",
+        "era": "asyncio",
+        "abstract": "This PEP describes an abstraction of asynchronous IO for the Python\nstandard library.\n\nThe goal is to reach an abstraction that can be implemented by many\ndifferent asynchronous IO backends and provides a target for library\ndevelopers to write code portable between those different backends.",
+        "replaces": [],
+        "superseded_by": [
+          3156
+        ],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_b9b0b046f6",
+      "type": "mechanism",
+      "properties": {
+        "name": "asynchronous IO",
+        "mechanism_type": "module",
+        "description": "Asynchronous IO abstraction (superseded)",
+        "introduced_in": 3153
+      }
+    },
+    {
+      "id": "inv_93de3db698",
+      "type": "invariant",
+      "properties": {
+        "name": "C API Stability",
+        "description": "Protecting C API Stability"
+      }
+    },
+    {
+      "id": "obj_0d9bbab633",
+      "type": "objection",
+      "properties": {
+        "description": "Despite having been part of the Python standard library for a long\ntime, the asyncore module suffers from fundamental flaws following\nfrom an inflexible API that does not stand up to the expectations of a\nmodern asynchronous networking module.",
+        "source_pep": 3153,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_554",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 554,
+        "title": "Multiple Interpreters in the Stdlib",
+        "status": "Superseded",
+        "authors": [
+          "Eric Snow <ericsnowcurrently@gmail.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.13",
+        "year": 2017,
+        "created_date": "05-Sep-2017",
+        "era": "free_threading",
+        "abstract": "CPython has supported multiple interpreters in the same process (AKA\n\"subinterpreters\") since version 1.5 (1997).  The feature has been\navailable via the C-API. [c-api]_  Multiple interpreters operate in\n`relative isolation from one another <Interpreter Isolation_>`_, which\nfacilitates novel alternative approaches to\n`concurrency <Concurrency_>`_.\n\nThis proposal introduces the stdlib ``interpreters`` module.  It exposes\nthe basic functionality of multiple interpreters already provided by the\nC-API, along with basic support for communicating between interpreters.\nThis module is especially relev",
+        "replaces": [],
+        "superseded_by": [
+          734
+        ],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_44c347c340",
+      "type": "mechanism",
+      "properties": {
+        "name": "interpreters module",
+        "mechanism_type": "module",
+        "description": "Multiple interpreters in the same process",
+        "introduced_in": 554
+      }
+    },
+    {
+      "id": "mech_0fceb3f7db",
+      "type": "mechanism",
+      "properties": {
+        "name": "Interpreter class",
+        "mechanism_type": "module",
+        "description": "Interpreter instance",
+        "introduced_in": 554
+      }
+    },
+    {
+      "id": "mech_7fab380dcc",
+      "type": "mechanism",
+      "properties": {
+        "name": "inter-interpreter channels",
+        "mechanism_type": "module",
+        "description": "Communication between interpreters",
+        "introduced_in": 554
+      }
+    },
+    {
+      "id": "obj_995f48f548",
+      "type": "objection",
+      "properties": {
+        "description": "CPython has supported multiple interpreters, with increasing levels\nof support, since version 1.5.  While the feature has the potential\nto be a powerful tool, it has suffered from neglect\nbecause the multiple interpreter capabilities are not readily available\ndirectly from Python.  Exposing the existing functionality\nin the stdlib will help reverse the situation.",
+        "source_pep": 554,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "tradeoff_be05e6d0d8",
+      "type": "tradeoff",
+      "properties": {
+        "dimension_a": "Dimension A",
+        "dimension_b": "Dimension B",
+        "description": "* CPython builds without the GIL will not be ABI compatible with the\n  standard CPython build or with the stable ABI due to changes to the\n  Python object header needed to support biased reference counting.\n  C-API extensions will need to be rebuilt specifically for this\n  version.\n* C-API extensions that rely on the GIL to protect global state or\n  object state in C code will need additional explicit locking to\n  remain thread-safe when run without the GIL.\n* C-API extensions that use borrowed ",
+        "source_pep": 703
+      }
+    },
+    {
+      "id": "pep_684",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 684,
+        "title": "A Per-Interpreter GIL",
+        "status": "Final",
+        "authors": [
+          "Eric Snow <ericsnowcurrently@gmail.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.12",
+        "year": 2022,
+        "created_date": "08-Mar-2022",
+        "era": "free_threading",
+        "abstract": "Since Python 1.5 (1997), CPython users can run multiple interpreters\nin the same process.  However, interpreters in the same process\nhave always shared a significant\namount of global state.  This is a source of bugs, with a growing\nimpact as more and more people use the feature.  Furthermore,\nsufficient isolation would facilitate true multi-core parallelism,\nwhere interpreters no longer share the GIL.  The changes outlined in\nthis proposal will result in that level of interpreter isolation.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [
+          683
+        ],
+        "resolution": "https://discuss.python.org/t/19583/42"
+      }
+    },
+    {
+      "id": "mech_fcb57343b1",
+      "type": "mechanism",
+      "properties": {
+        "name": "per-interpreter GIL",
+        "mechanism_type": "runtime_change",
+        "description": "A GIL per interpreter",
+        "introduced_in": 684
+      }
+    },
+    {
+      "id": "mech_1429617617",
+      "type": "mechanism",
+      "properties": {
+        "name": "PyInterpreterState isolation",
+        "mechanism_type": "runtime_change",
+        "description": "Isolation of interpreter state",
+        "introduced_in": 684
+      }
+    },
+    {
+      "id": "obj_bb5a8e0585",
+      "type": "objection",
+      "properties": {
+        "description": "* not a fit for the runtime/stdlib",
+        "source_pep": 684,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_e933c4d3fe",
+      "type": "objection",
+      "properties": {
+        "description": "* give up on multi-core (e.g. async, do nothing)",
+        "source_pep": 684,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_b29db3b893",
+      "type": "objection",
+      "properties": {
+        "description": "Even in 2014, it was fairly clear that a solution using isolated\ninterpreters did not have a high level of technical risk and that\nmost of the work was worth doing anyway.\n(The downside was the volume of work to be done.)",
+        "source_pep": 684,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_fd0d8561d0",
+      "type": "objection",
+      "properties": {
+        "description": "* Are we okay to require \"mem\" and \"object\" allocators to be thread-safe?\n* How would a per-interpreter tracemalloc module relate to global allocators?\n* Would the faulthandler module be limited to the main interpreter\n  (like the signal module) or would we leak that global state between\n  interpreters (protected by a granular lock)?\n* Split out an informational PEP with all the relevant info,\n  based on the \"Consolidating Runtime Global State\" section?\n* How likely is it that a module works und",
+        "source_pep": 684,
+        "source_section": "Open Issues",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_703",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 703,
+        "title": "Making the Global Interpreter Lock Optional in CPython",
+        "status": "Final",
+        "authors": [
+          "Sam Gross <colesbury at gmail.com>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.13",
+        "year": 2023,
+        "created_date": "09-Jan-2023",
+        "era": "free_threading",
+        "abstract": "CPython's global interpreter lock (\"GIL\") prevents multiple threads\nfrom executing Python code at the same time.  The GIL is an obstacle\nto using multi-core CPUs from Python efficiently.  This PEP proposes\nadding a build configuration (``--disable-gil``) to CPython to let it\nrun Python code without the global interpreter lock and with the\nnecessary changes needed to make the interpreter thread-safe.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": "`24-Oct-2023 <https://discuss.python.org/t/pep-703-making-the-global-interpreter-lock-optional-in-cpython-acceptance/37075>`__"
+      }
+    },
+    {
+      "id": "mech_93b0c1fffd",
+      "type": "mechanism",
+      "properties": {
+        "name": "free-threaded CPython",
+        "mechanism_type": "runtime_change",
+        "description": "Running without the GIL",
+        "introduced_in": 703
+      }
+    },
+    {
+      "id": "mech_be867f1520",
+      "type": "mechanism",
+      "properties": {
+        "name": "biased reference counting",
+        "mechanism_type": "runtime_change",
+        "description": "Refcounting optimization for free-threading",
+        "introduced_in": 703
+      }
+    },
+    {
+      "id": "mech_1fab0c3c2c",
+      "type": "mechanism",
+      "properties": {
+        "name": "immortal objects",
+        "mechanism_type": "runtime_change",
+        "description": "Objects that are never deallocated",
+        "introduced_in": 703
+      }
+    },
+    {
+      "id": "inv_4a1898716e",
+      "type": "invariant",
+      "properties": {
+        "name": "Performance",
+        "description": "Protecting Performance"
+      }
+    },
+    {
+      "id": "pep_654",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 654,
+        "title": "Exception Groups and except*",
+        "status": "Final",
+        "authors": [
+          "Irit Katriel <irit@python.org>",
+          "Yury Selivanov <yury@edgedb.com>",
+          "Guido van Rossum <guido@python.org>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.11",
+        "year": 2021,
+        "created_date": "22-Feb-2021",
+        "era": "structured_concurrency",
+        "abstract": "This document proposes language extensions that allow programs to raise and handle\nmultiple unrelated exceptions simultaneously:\n\n* A new standard exception type, the ``ExceptionGroup``, which represents a\n  group of unrelated exceptions being propagated together.\n\n* A new syntax ``except*`` for handling ``ExceptionGroups``.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": "https://discuss.python.org/t/accepting-pep-654-exception-groups-and-except/10813/1"
+      }
+    },
+    {
+      "id": "mech_45a8e507b6",
+      "type": "mechanism",
+      "properties": {
+        "name": "ExceptionGroup",
+        "mechanism_type": "module",
+        "description": "Group multiple exceptions together",
+        "introduced_in": 654
+      }
+    },
+    {
+      "id": "mech_94d6435ed3",
+      "type": "mechanism",
+      "properties": {
+        "name": "BaseExceptionGroup",
+        "mechanism_type": "module",
+        "description": "Group multiple base exceptions together",
+        "introduced_in": 654
+      }
+    },
+    {
+      "id": "mech_74dba23031",
+      "type": "mechanism",
+      "properties": {
+        "name": "except* syntax",
+        "mechanism_type": "syntax",
+        "description": "Handle exception groups",
+        "introduced_in": 654
+      }
+    },
+    {
+      "id": "obj_13a5f0c598",
+      "type": "objection",
+      "properties": {
+        "description": "Grouping several exceptions together can be done without changes to the\nlanguage, simply by creating a container exception type.\nTrio [2]_ is an example of a library that has made use of this technique in its\n``MultiError`` [9]_ type. However, such an approach requires calling code to catch\nthe container exception type, and then to inspect it to determine the types of\nerrors that had occurred, extract the ones it wants to handle, and reraise the\nrest. Furthermore, exceptions in Python have impor",
+        "source_pep": 654,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_8777787a38",
+      "type": "objection",
+      "properties": {
+        "description": "Changes to the language are required in order to extend support for\nexception groups in the style of existing exception handling mechanisms. At\nthe very least we would like to be able to catch an exception group only if\nit contains an exception of a type that we choose to handle. Exceptions of\nother types in the same group need to be automatically reraised,\notherwise it is too easy for user code to inadvertently swallow exceptions\nthat it is not handling.",
+        "source_pep": 654,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_1d6b0e133a",
+      "type": "objection",
+      "properties": {
+        "description": "We considered whether it is possible to modify the semantics of ``except``\nfor this purpose, in a backwards-compatible manner, and found that it is not.\nSee the `Rejected Ideas`_ section for more on this.",
+        "source_pep": 654,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_415b44029e",
+      "type": "objection",
+      "properties": {
+        "description": "The purpose of this PEP, then, is to add the ``ExceptionGroup`` builtin type\nand the ``except*`` syntax for handling exception groups in the interpreter.\nThe desired semantics of ``except*`` are sufficiently different from the\ncurrent exception handling semantics that we are not proposing to modify the\nbehavior of the ``except`` keyword but rather to add the new ``except*``\nsyntax.",
+        "source_pep": 654,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "obj_420632871f",
+      "type": "objection",
+      "properties": {
+        "description": "Our premise is that exception groups and ``except*`` will be used\nselectively, only when they are needed. We do not expect them to become\nthe default mechanism for exception handling.  The decision to raise\nexception groups from a library needs to be considered carefully and\nregarded as an API-breaking change. We expect that this will normally be\ndone by introducing a new API rather than modifying an existing one.",
+        "source_pep": 654,
+        "source_section": "Rationale",
+        "resolution": "rejected"
+      }
+    },
+    {
+      "id": "pep_678",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 678,
+        "title": "Enriching Exceptions with Notes",
+        "status": "Final",
+        "authors": [
+          "Zac Hatfield-Dodds <zac@zhd.dev>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.11",
+        "year": 2021,
+        "created_date": "20-Dec-2021",
+        "era": "structured_concurrency",
+        "abstract": "Exception objects are typically initialized with a message that describes the\nerror which has occurred.  Because further information may be available when\nthe exception is caught and re-raised, or included in an ``ExceptionGroup``,\nthis PEP proposes to add ``BaseException.add_note(note)``, a\n``.__notes__`` attribute holding a list of notes so added, and to\nupdate the builtin traceback formatting code to include notes in the formatted\ntraceback following the exception string.\n\nThis is particularly useful in relation to :pep:`654` ``ExceptionGroup``\\ s,\nwhich make previous workarounds ineffectiv",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [
+          654
+        ],
+        "resolution": "https://discuss.python.org/t/pep-678-enriching-exceptions-with-notes/13374/100"
+      }
+    },
+    {
+      "id": "mech_2653fd7e54",
+      "type": "mechanism",
+      "properties": {
+        "name": "Exception.add_note()",
+        "mechanism_type": "protocol",
+        "description": "Attach arbitrary notes to exceptions",
+        "introduced_in": 678
+      }
+    },
+    {
+      "id": "mech_834f2b2983",
+      "type": "mechanism",
+      "properties": {
+        "name": "exception enrichment",
+        "mechanism_type": "protocol",
+        "description": "Enriching exceptions with additional context",
+        "introduced_in": 678
+      }
+    },
+    {
+      "id": "pep_3152",
+      "type": "proposal",
+      "properties": {
+        "pep_number": 3152,
+        "title": "Cofunctions",
+        "status": "Rejected",
+        "authors": [
+          "Gregory Ewing <greg.ewing@canterbury.ac.nz>"
+        ],
+        "pep_type": "Standards Track",
+        "python_version": "3.3",
+        "year": 2009,
+        "created_date": "13-Feb-2009",
+        "era": "coroutines",
+        "abstract": "A syntax is proposed for defining and calling a special type of\ngenerator called a 'cofunction'.  It is designed to provide a\nstreamlined way of writing generator-based coroutines, and allow the\nearly detection of certain kinds of error that are easily made when\nwriting such code, which otherwise tend to cause hard-to-diagnose\nsymptoms.\n\nThis proposal builds on the 'yield from' mechanism described in PEP\n380, and describes some of the semantics of cofunctions in terms of\nit.  However, it would be possible to define and implement cofunctions\nindependently of :pep:`380` if so desired.",
+        "replaces": [],
+        "superseded_by": [],
+        "requires": [],
+        "resolution": ""
+      }
+    },
+    {
+      "id": "mech_04c62c2d57",
+      "type": "mechanism",
+      "properties": {
+        "name": "cofunctions",
+        "mechanism_type": "syntax",
+        "description": "Rejected alternative to async/await",
+        "introduced_in": 3152
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "pep_255",
+      "target_id": "mech_679816d87c",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_255",
+      "target_id": "mech_5fb3fc912b",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_255",
+      "target_id": "mech_3fb7b1d9a1",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_255",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "mech_ad70b0fece",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "mech_5ae6e5cd63",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "mech_8d6084bce3",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "mech_c0941190f2",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_c2517d1a4d",
+      "target_id": "pep_342",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_d7c6a92bb1",
+      "target_id": "pep_342",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_116715fd08",
+      "target_id": "pep_342",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "mech_2366cd6311",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "mech_868562accb",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "mech_af1271272d",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "inv_0bb014549a",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_79ae388375",
+      "target_id": "pep_380",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_dc4a7b18bd",
+      "target_id": "pep_380",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_abb50073c7",
+      "target_id": "pep_380",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_c1da4c9fc0",
+      "target_id": "pep_380",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_7043ea7601",
+      "target_id": "pep_380",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_79ae388375",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_d5370330ab",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_dc4a7b18bd",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_1420c38c46",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_da1540f4cb",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_abb50073c7",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_01de47fb33",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_c1da4c9fc0",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_7043ea7601",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_c243f3dcf0",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "rej_0f74f0e013",
+      "target_id": "pep_380",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "mech_604efc08d8",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "mech_7d653e9c5f",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "mech_5ce9014549",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "mech_3c74010c7d",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "inv_0bb014549a",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3148",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_9c46eb1fac",
+      "target_id": "pep_3148",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "mech_9b3bb7c7d2",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "mech_53364c630c",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "mech_3f894a873b",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "mech_6093299678",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "mech_b58cbaedeb",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_fa708db800",
+      "target_id": "pep_3156",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_62d41fc413",
+      "target_id": "pep_3156",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_b5f8990603",
+      "target_id": "pep_3156",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_9b501ae67a",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_58dc7f3ffc",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_7615d13367",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_c260489031",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_6ff30aa5c0",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_f29a1ae78d",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_a11f131a11",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_bac8647ff9",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "mech_5351ba2757",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "mech_d18c500863",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "mech_c85efe66f0",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "inv_071aa09ed2",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "mech_048c12ab35",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "inv_071aa09ed2",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_567",
+      "target_id": "mech_9a59eab6d8",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_567",
+      "target_id": "mech_8bc8d0406b",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_567",
+      "target_id": "mech_ea7792a26f",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_567",
+      "target_id": "mech_db9da33826",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3153",
+      "target_id": "mech_b9b0b046f6",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3153",
+      "target_id": "inv_93de3db698",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_0d9bbab633",
+      "target_id": "pep_3153",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_554",
+      "target_id": "mech_44c347c340",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_554",
+      "target_id": "mech_0fceb3f7db",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_554",
+      "target_id": "mech_7fab380dcc",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_554",
+      "target_id": "inv_93de3db698",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_995f48f548",
+      "target_id": "pep_554",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_44c347c340",
+      "target_id": "tradeoff_be05e6d0d8",
+      "relation": "creates_tradeoff",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "mech_fcb57343b1",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "mech_1429617617",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "inv_93de3db698",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_bb5a8e0585",
+      "target_id": "pep_684",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_e933c4d3fe",
+      "target_id": "pep_684",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_b29db3b893",
+      "target_id": "pep_684",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_fd0d8561d0",
+      "target_id": "pep_684",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_fcb57343b1",
+      "target_id": "tradeoff_be05e6d0d8",
+      "relation": "creates_tradeoff",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_fcb57343b1",
+      "target_id": "tradeoff_be05e6d0d8",
+      "relation": "creates_tradeoff",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "mech_93b0c1fffd",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "mech_be867f1520",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "mech_1fab0c3c2c",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "inv_0bb014549a",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "inv_93de3db698",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "inv_4a1898716e",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_93b0c1fffd",
+      "target_id": "tradeoff_be05e6d0d8",
+      "relation": "creates_tradeoff",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_654",
+      "target_id": "mech_45a8e507b6",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_654",
+      "target_id": "mech_94d6435ed3",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_654",
+      "target_id": "mech_74dba23031",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_654",
+      "target_id": "inv_2ae0514924",
+      "relation": "defends",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_13a5f0c598",
+      "target_id": "pep_654",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_8777787a38",
+      "target_id": "pep_654",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_1d6b0e133a",
+      "target_id": "pep_654",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_415b44029e",
+      "target_id": "pep_654",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "obj_420632871f",
+      "target_id": "pep_654",
+      "relation": "raises_objection",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_678",
+      "target_id": "mech_2653fd7e54",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_678",
+      "target_id": "mech_834f2b2983",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3152",
+      "target_id": "mech_04c62c2d57",
+      "relation": "introduces",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_492",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_3148",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_3153",
+      "relation": "supersedes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_380",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_3152",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_3156",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_342",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_380",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_380",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_492",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_342",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_255",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "pep_492",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "pep_525",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_554",
+      "target_id": "pep_684",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "pep_554",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "pep_684",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_678",
+      "target_id": "pep_654",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3152",
+      "target_id": "pep_380",
+      "relation": "references",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_342",
+      "target_id": "pep_255",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_380",
+      "target_id": "pep_342",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_380",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3156",
+      "target_id": "pep_3148",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_492",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_525",
+      "target_id": "pep_255",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "pep_525",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_530",
+      "target_id": "pep_492",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_567",
+      "target_id": "pep_492",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_678",
+      "target_id": "pep_654",
+      "relation": "extends",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_3156",
+      "relation": "overcomes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_492",
+      "target_id": "pep_3152",
+      "relation": "overcomes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_654",
+      "target_id": "pep_492",
+      "relation": "overcomes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_684",
+      "target_id": "pep_554",
+      "relation": "overcomes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_703",
+      "target_id": "pep_684",
+      "relation": "overcomes",
+      "metadata": {}
+    },
+    {
+      "source_id": "pep_3152",
+      "target_id": "pep_492",
+      "relation": "rejected_in",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_679816d87c",
+      "target_id": "mech_ad70b0fece",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_ad70b0fece",
+      "target_id": "mech_2366cd6311",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_2366cd6311",
+      "target_id": "mech_53364c630c",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_53364c630c",
+      "target_id": "mech_9b501ae67a",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_9b501ae67a",
+      "target_id": "mech_d18c500863",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_d18c500863",
+      "target_id": "mech_048c12ab35",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_6ff30aa5c0",
+      "target_id": "mech_45a8e507b6",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_fcb57343b1",
+      "target_id": "mech_93b0c1fffd",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_604efc08d8",
+      "target_id": "mech_9b3bb7c7d2",
+      "relation": "enables",
+      "metadata": {}
+    },
+    {
+      "source_id": "mech_9b3bb7c7d2",
+      "target_id": "mech_9b501ae67a",
+      "relation": "enables",
+      "metadata": {}
+    }
+  ],
+  "vocabulary_index": {
+    "simple": [
+      "pep_255"
+    ],
+    "generators": [
+      "rej_dc4a7b18bd",
+      "pep_342",
+      "pep_255",
+      "mech_3fb7b1d9a1",
+      "mech_679816d87c",
+      "rej_d5370330ab",
+      "pep_567",
+      "obj_dc4a7b18bd",
+      "pep_525",
+      "pep_530",
+      "mech_af1271272d"
+    ],
+    "this": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "obj_1d6b0e133a",
+      "pep_530",
+      "obj_116715fd08",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "obj_420632871f",
+      "pep_554",
+      "pep_255",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_abb50073c7",
+      "pep_3153",
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013"
+    ],
+    "pep": [
+      "obj_c2517d1a4d",
+      "pep_3148",
+      "pep_3156",
+      "pep_255",
+      "pep_703",
+      "pep_492",
+      "pep_530",
+      "pep_567",
+      "obj_fd0d8561d0",
+      "obj_415b44029e",
+      "pep_3153",
+      "pep_678",
+      "pep_3152",
+      "pep_525",
+      "obj_116715fd08"
+    ],
+    "introduces": [
+      "pep_554",
+      "mech_679816d87c",
+      "pep_255"
+    ],
+    "the": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "obj_fa708db800",
+      "rej_d5370330ab",
+      "obj_bb5a8e0585",
+      "obj_fd0d8561d0",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "rej_dc4a7b18bd",
+      "rej_1420c38c46",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "mech_93b0c1fffd",
+      "obj_dc4a7b18bd",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "rej_c243f3dcf0",
+      "obj_62d41fc413",
+      "obj_420632871f",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_255",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "mech_3c74010c7d",
+      "pep_3153",
+      "obj_b29db3b893",
+      "mech_44c347c340",
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_995f48f548",
+      "obj_9c46eb1fac"
+    ],
+    "concept": [
+      "pep_492",
+      "pep_567",
+      "pep_255"
+    ],
+    "of": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "rej_d5370330ab",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "pep_530",
+      "obj_116715fd08",
+      "rej_dc4a7b18bd",
+      "obj_13a5f0c598",
+      "pep_380",
+      "mech_5ce9014549",
+      "obj_dc4a7b18bd",
+      "obj_415b44029e",
+      "mech_7d653e9c5f",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "rej_c243f3dcf0",
+      "obj_62d41fc413",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_255",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "mech_3c74010c7d",
+      "pep_3153",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "mech_1429617617",
+      "obj_995f48f548",
+      "mech_5fb3fc912b"
+    ],
+    "to": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "mech_04c62c2d57",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "mech_2653fd7e54",
+      "obj_116715fd08",
+      "pep_530",
+      "rej_7043ea7601",
+      "rej_1420c38c46",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "pep_525",
+      "rej_c243f3dcf0",
+      "obj_62d41fc413",
+      "obj_420632871f",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_255",
+      "rej_c1da4c9fc0",
+      "mech_868562accb",
+      "obj_7043ea7601",
+      "pep_492",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "pep_567",
+      "pep_3153",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_995f48f548",
+      "obj_9c46eb1fac",
+      "mech_5fb3fc912b",
+      "mech_2366cd6311",
+      "mech_af1271272d"
+    ],
+    "python": [
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "rej_7043ea7601",
+      "pep_3156",
+      "pep_255",
+      "pep_703",
+      "pep_684",
+      "obj_7043ea7601",
+      "pep_492",
+      "pep_567",
+      "obj_13a5f0c598",
+      "obj_995f48f548",
+      "pep_3153",
+      "obj_9c46eb1fac",
+      "obj_0d9bbab633",
+      "pep_525"
+    ],
+    "as": [
+      "obj_c2517d1a4d",
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "obj_420632871f",
+      "pep_255",
+      "pep_684",
+      "pep_492",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_9c46eb1fac",
+      "mech_c0941190f2"
+    ],
+    "well": [
+      "pep_255"
+    ],
+    "a": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "obj_fa708db800",
+      "rej_d5370330ab",
+      "obj_bb5a8e0585",
+      "obj_fd0d8561d0",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "mech_c0941190f2",
+      "rej_7043ea7601",
+      "rej_1420c38c46",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "mech_5ce9014549",
+      "mech_7d653e9c5f",
+      "mech_fcb57343b1",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "pep_255",
+      "rej_c1da4c9fc0",
+      "pep_684",
+      "mech_868562accb",
+      "obj_7043ea7601",
+      "pep_492",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "mech_3c74010c7d",
+      "pep_567",
+      "pep_3153",
+      "obj_b29db3b893",
+      "mech_ad70b0fece",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_995f48f548",
+      "obj_9c46eb1fac",
+      "mech_5fb3fc912b",
+      "mech_2366cd6311",
+      "mech_af1271272d"
+    ],
+    "new": [
+      "obj_420632871f",
+      "rej_0f74f0e013",
+      "pep_255",
+      "pep_492",
+      "pep_567",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_654",
+      "obj_116715fd08"
+    ],
+    "statement": [
+      "mech_679816d87c",
+      "pep_255"
+    ],
+    "used": [
+      "rej_dc4a7b18bd",
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "pep_255",
+      "obj_dc4a7b18bd",
+      "obj_9c46eb1fac",
+      "mech_c0941190f2"
+    ],
+    "in": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_79ae388375",
+      "rej_d5370330ab",
+      "mech_048c12ab35",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "rej_dc4a7b18bd",
+      "rej_7043ea7601",
+      "rej_1420c38c46",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "rej_c243f3dcf0",
+      "obj_62d41fc413",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_255",
+      "rej_c1da4c9fc0",
+      "pep_684",
+      "obj_7043ea7601",
+      "pep_492",
+      "pep_567",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_b29db3b893",
+      "mech_44c347c340",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_995f48f548"
+    ],
+    "conjunction": [
+      "pep_255"
+    ],
+    "with": [
+      "obj_abb50073c7",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "rej_dc4a7b18bd",
+      "rej_1420c38c46",
+      "pep_703",
+      "mech_834f2b2983",
+      "pep_380",
+      "obj_dc4a7b18bd",
+      "pep_678",
+      "pep_554",
+      "pep_255",
+      "rej_c1da4c9fc0",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "rej_0f74f0e013",
+      "obj_995f48f548",
+      "mech_c260489031"
+    ],
+    "them": [
+      "obj_c2517d1a4d",
+      "obj_420632871f",
+      "pep_255"
+    ],
+    "yield": [
+      "rej_dc4a7b18bd",
+      "pep_3156",
+      "pep_255",
+      "mech_d18c500863",
+      "mech_679816d87c",
+      "pep_380",
+      "obj_dc4a7b18bd",
+      "mech_5fb3fc912b",
+      "pep_3152",
+      "mech_2366cd6311",
+      "rej_c243f3dcf0",
+      "mech_c0941190f2"
+    ],
+    "keyword": [
+      "mech_679816d87c",
+      "obj_415b44029e"
+    ],
+    "for": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "obj_fa708db800",
+      "obj_bb5a8e0585",
+      "mech_be867f1520",
+      "obj_0d9bbab633",
+      "mech_048c12ab35",
+      "mech_b58cbaedeb",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "pep_530",
+      "mech_7615d13367",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_3152",
+      "mech_604efc08d8",
+      "pep_654",
+      "pep_525",
+      "obj_420632871f",
+      "pep_554",
+      "obj_8777787a38",
+      "mech_3fb7b1d9a1",
+      "pep_492",
+      "pep_567",
+      "rej_abb50073c7",
+      "mech_6ff30aa5c0",
+      "pep_3153",
+      "mech_c85efe66f0",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "mech_679816d87c",
+      "mech_53364c630c"
+    ],
+    "generator": [
+      "mech_ad70b0fece",
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_1420c38c46",
+      "mech_5ae6e5cd63",
+      "rej_0f74f0e013",
+      "mech_d18c500863",
+      "mech_3fb7b1d9a1",
+      "mech_868562accb",
+      "pep_530",
+      "pep_380",
+      "rej_abb50073c7",
+      "mech_5fb3fc912b",
+      "pep_3152",
+      "mech_c85efe66f0",
+      "obj_116715fd08",
+      "mech_8d6084bce3"
+    ],
+    "functions": [
+      "mech_d18c500863",
+      "mech_5fb3fc912b"
+    ],
+    "that": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "rej_1420c38c46",
+      "obj_13a5f0c598",
+      "mech_1fab0c3c2c",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "rej_c243f3dcf0",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_abb50073c7",
+      "pep_3153",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "mech_5fb3fc912b"
+    ],
+    "use": [
+      "tradeoff_be05e6d0d8",
+      "pep_684",
+      "obj_13a5f0c598",
+      "rej_d5370330ab",
+      "mech_5fb3fc912b",
+      "obj_116715fd08"
+    ],
+    "produce": [
+      "mech_5fb3fc912b"
+    ],
+    "series": [
+      "mech_5fb3fc912b"
+    ],
+    "values": [
+      "mech_ad70b0fece",
+      "rej_da1540f4cb",
+      "rej_0f74f0e013",
+      "pep_567",
+      "pep_380",
+      "rej_01de47fb33",
+      "mech_5fb3fc912b"
+    ],
+    "iterator": [
+      "mech_3fb7b1d9a1",
+      "mech_f29a1ae78d",
+      "mech_a11f131a11"
+    ],
+    "protocol": [
+      "mech_5351ba2757",
+      "pep_3156",
+      "mech_bac8647ff9",
+      "rej_0f74f0e013",
+      "mech_3fb7b1d9a1",
+      "mech_a11f131a11",
+      "mech_f29a1ae78d"
+    ],
+    "iterating": [
+      "mech_3fb7b1d9a1"
+    ],
+    "over": [
+      "mech_3fb7b1d9a1"
+    ],
+    "simplicity": [
+      "inv_2ae0514924"
+    ],
+    "protecting": [
+      "inv_0bb014549a",
+      "inv_93de3db698",
+      "inv_071aa09ed2",
+      "inv_2ae0514924",
+      "inv_4a1898716e"
+    ],
+    "coroutines": [
+      "pep_525",
+      "pep_342",
+      "pep_492",
+      "pep_530",
+      "mech_6ff30aa5c0",
+      "pep_3152",
+      "mech_6093299678",
+      "mech_9b3bb7c7d2"
+    ],
+    "via": [
+      "pep_554",
+      "pep_342"
+    ],
+    "enhanced": [
+      "pep_342"
+    ],
+    "send": [
+      "mech_ad70b0fece",
+      "rej_d5370330ab"
+    ],
+    "into": [
+      "mech_ad70b0fece",
+      "obj_116715fd08"
+    ],
+    "throw": [
+      "mech_5ae6e5cd63"
+    ],
+    "exception": [
+      "obj_d7c6a92bb1",
+      "obj_420632871f",
+      "mech_5ae6e5cd63",
+      "obj_8777787a38",
+      "rej_c1da4c9fc0",
+      "mech_74dba23031",
+      "obj_13a5f0c598",
+      "mech_834f2b2983",
+      "rej_01de47fb33",
+      "obj_415b44029e",
+      "obj_c1da4c9fc0",
+      "pep_678",
+      "pep_654",
+      "mech_2653fd7e54",
+      "obj_116715fd08"
+    ],
+    "inside": [
+      "mech_d18c500863",
+      "mech_5ae6e5cd63"
+    ],
+    "close": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_1420c38c46",
+      "rej_c1da4c9fc0",
+      "pep_492",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "mech_8d6084bce3"
+    ],
+    "terminate": [
+      "mech_8d6084bce3"
+    ],
+    "expression": [
+      "mech_2366cd6311",
+      "mech_58dc7f3ffc",
+      "mech_c0941190f2"
+    ],
+    "can": [
+      "rej_da1540f4cb",
+      "pep_684",
+      "obj_13a5f0c598",
+      "rej_01de47fb33",
+      "pep_3153",
+      "obj_b5f8990603",
+      "mech_c0941190f2"
+    ],
+    "be": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "obj_116715fd08",
+      "mech_c0941190f2",
+      "rej_dc4a7b18bd",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_dc4a7b18bd",
+      "pep_678",
+      "pep_3152",
+      "rej_c243f3dcf0",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "rej_abb50073c7",
+      "pep_3153",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "obj_995f48f548",
+      "obj_9c46eb1fac"
+    ],
+    "an": [
+      "rej_c243f3dcf0",
+      "rej_7043ea7601",
+      "mech_58dc7f3ffc",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "rej_c1da4c9fc0",
+      "pep_703",
+      "obj_7043ea7601",
+      "obj_13a5f0c598",
+      "rej_01de47fb33",
+      "obj_fd0d8561d0",
+      "obj_c1da4c9fc0",
+      "pep_3153",
+      "pep_678",
+      "obj_0d9bbab633",
+      "obj_116715fd08",
+      "mech_c0941190f2"
+    ],
+    "yielding": [
+      "mech_c0941190f2",
+      "rej_0f74f0e013"
+    ],
+    "value": [
+      "obj_d7c6a92bb1",
+      "rej_da1540f4cb",
+      "rej_7043ea7601",
+      "rej_1420c38c46",
+      "obj_fa708db800",
+      "rej_c1da4c9fc0",
+      "obj_7043ea7601",
+      "rej_d5370330ab",
+      "pep_380",
+      "rej_01de47fb33",
+      "obj_c1da4c9fc0",
+      "mech_c0941190f2",
+      "mech_af1271272d"
+    ],
+    "discussion": [
+      "obj_c2517d1a4d"
+    ],
+    "on": [
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_e933c4d3fe",
+      "obj_fd0d8561d0",
+      "pep_3152",
+      "obj_1d6b0e133a"
+    ],
+    "dev": [
+      "obj_c2517d1a4d"
+    ],
+    "has": [
+      "obj_c2517d1a4d",
+      "pep_554",
+      "obj_13a5f0c598",
+      "pep_492",
+      "obj_995f48f548",
+      "pep_678"
+    ],
+    "revealed": [
+      "obj_c2517d1a4d"
+    ],
+    "some": [
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "obj_79ae388375",
+      "rej_79ae388375",
+      "rej_d5370330ab",
+      "pep_380",
+      "pep_3152",
+      "rej_c243f3dcf0"
+    ],
+    "open": [
+      "obj_c2517d1a4d"
+    ],
+    "issues": [
+      "obj_c2517d1a4d"
+    ],
+    "i": [
+      "obj_c2517d1a4d",
+      "pep_3156",
+      "obj_b5f8990603",
+      "mech_9b3bb7c7d2",
+      "obj_116715fd08"
+    ],
+    "list": [
+      "obj_c2517d1a4d",
+      "pep_530",
+      "pep_678"
+    ],
+    "here": [
+      "obj_c2517d1a4d",
+      "pep_525"
+    ],
+    "my": [
+      "obj_c2517d1a4d"
+    ],
+    "preferred": [
+      "obj_c2517d1a4d"
+    ],
+    "resolution": [
+      "obj_c2517d1a4d",
+      "obj_abb50073c7",
+      "rej_dc4a7b18bd",
+      "rej_7043ea7601",
+      "obj_7043ea7601",
+      "rej_abb50073c7",
+      "obj_dc4a7b18bd"
+    ],
+    "and": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "pep_3148",
+      "obj_fa708db800",
+      "obj_fd0d8561d0",
+      "obj_1d6b0e133a",
+      "pep_530",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_415b44029e",
+      "mech_3f894a873b",
+      "obj_b5f8990603",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "pep_525",
+      "rej_c243f3dcf0",
+      "obj_420632871f",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "pep_3153",
+      "obj_b29db3b893",
+      "mech_9b3bb7c7d2",
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_9c46eb1fac"
+    ],
+    "its": [
+      "obj_c2517d1a4d",
+      "rej_da1540f4cb",
+      "tradeoff_be05e6d0d8",
+      "obj_13a5f0c598",
+      "pep_380",
+      "rej_01de47fb33"
+    ],
+    "motivation": [
+      "obj_c2517d1a4d",
+      "rej_da1540f4cb"
+    ],
+    "currently": [
+      "obj_c2517d1a4d",
+      "tradeoff_be05e6d0d8"
+    ],
+    "written": [
+      "obj_c2517d1a4d"
+    ],
+    "reflects": [
+      "obj_c2517d1a4d"
+    ],
+    "1": [
+      "obj_d7c6a92bb1",
+      "pep_684",
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "what": [
+      "obj_d7c6a92bb1"
+    ],
+    "should": [
+      "obj_d7c6a92bb1",
+      "rej_dc4a7b18bd",
+      "rej_d5370330ab",
+      "obj_dc4a7b18bd",
+      "obj_116715fd08"
+    ],
+    "raised": [
+      "obj_d7c6a92bb1",
+      "pep_678"
+    ],
+    "by": [
+      "obj_d7c6a92bb1",
+      "rej_da1540f4cb",
+      "obj_420632871f",
+      "pep_554",
+      "rej_0f74f0e013",
+      "obj_13a5f0c598",
+      "pep_492",
+      "pep_380",
+      "rej_01de47fb33",
+      "obj_fd0d8561d0",
+      "pep_3153",
+      "pep_525",
+      "obj_116715fd08"
+    ],
+    "when": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "pep_380",
+      "rej_abb50073c7",
+      "pep_678",
+      "pep_3152",
+      "rej_c243f3dcf0"
+    ],
+    "yields": [
+      "obj_d7c6a92bb1",
+      "pep_380"
+    ],
+    "another": [
+      "obj_d7c6a92bb1",
+      "pep_554",
+      "obj_62d41fc413",
+      "pep_380"
+    ],
+    "response": [
+      "obj_d7c6a92bb1"
+    ],
+    "generatorexit": [
+      "obj_d7c6a92bb1",
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_abb50073c7"
+    ],
+    "originally": [
+      "obj_116715fd08"
+    ],
+    "chose": [
+      "obj_116715fd08"
+    ],
+    "typeerror": [
+      "obj_116715fd08"
+    ],
+    "because": [
+      "obj_abb50073c7",
+      "obj_995f48f548",
+      "rej_abb50073c7",
+      "pep_678",
+      "obj_116715fd08"
+    ],
+    "it": [
+      "obj_abb50073c7",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "pep_703",
+      "obj_13a5f0c598",
+      "obj_b5f8990603",
+      "pep_3152",
+      "pep_525",
+      "rej_c243f3dcf0",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_492",
+      "pep_567",
+      "rej_abb50073c7",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "obj_995f48f548"
+    ],
+    "represents": [
+      "pep_654",
+      "obj_116715fd08"
+    ],
+    "gross": [
+      "obj_116715fd08"
+    ],
+    "misbehavior": [
+      "obj_116715fd08"
+    ],
+    "function": [
+      "obj_9c46eb1fac",
+      "obj_116715fd08"
+    ],
+    "which": [
+      "rej_da1540f4cb",
+      "pep_554",
+      "pep_678",
+      "pep_3152",
+      "pep_654",
+      "obj_116715fd08"
+    ],
+    "fixed": [
+      "obj_116715fd08"
+    ],
+    "changing": [
+      "obj_116715fd08"
+    ],
+    "code": [
+      "tradeoff_be05e6d0d8",
+      "obj_116715fd08",
+      "obj_8777787a38",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_492",
+      "pep_380",
+      "pep_3153",
+      "pep_678",
+      "pep_3152",
+      "rej_c243f3dcf0"
+    ],
+    "but": [
+      "obj_abb50073c7",
+      "tradeoff_be05e6d0d8",
+      "obj_79ae388375",
+      "obj_fa708db800",
+      "rej_79ae388375",
+      "pep_567",
+      "rej_abb50073c7",
+      "obj_415b44029e",
+      "obj_116715fd08"
+    ],
+    "decorator": [
+      "obj_116715fd08"
+    ],
+    "class": [
+      "obj_116715fd08",
+      "mech_0fceb3f7db"
+    ],
+    "343": [
+      "obj_116715fd08"
+    ],
+    "uses": [
+      "obj_116715fd08"
+    ],
+    "runtimeerror": [
+      "obj_116715fd08"
+    ],
+    "similar": [
+      "rej_c243f3dcf0",
+      "pep_567",
+      "obj_116715fd08",
+      "pep_3156"
+    ],
+    "offenses": [
+      "obj_116715fd08"
+    ],
+    "arguably": [
+      "obj_116715fd08"
+    ],
+    "they": [
+      "obj_420632871f",
+      "obj_116715fd08",
+      "rej_0f74f0e013"
+    ],
+    "all": [
+      "obj_116715fd08",
+      "obj_fd0d8561d0"
+    ],
+    "same": [
+      "obj_116715fd08",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_703",
+      "pep_684",
+      "mech_44c347c340"
+    ],
+    "d": [
+      "obj_116715fd08"
+    ],
+    "rather": [
+      "obj_420632871f",
+      "obj_116715fd08",
+      "obj_415b44029e"
+    ],
+    "not": [
+      "obj_abb50073c7",
+      "obj_fa708db800",
+      "obj_bb5a8e0585",
+      "obj_0d9bbab633",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "rej_dc4a7b18bd",
+      "rej_7043ea7601",
+      "obj_415b44029e",
+      "obj_dc4a7b18bd",
+      "obj_b5f8990603",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "rej_c1da4c9fc0",
+      "obj_7043ea7601",
+      "pep_567",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "obj_b29db3b893",
+      "tradeoff_be05e6d0d8",
+      "rej_0f74f0e013",
+      "obj_995f48f548",
+      "obj_9c46eb1fac"
+    ],
+    "introduce": [
+      "obj_9c46eb1fac",
+      "obj_116715fd08",
+      "pep_530",
+      "pep_492"
+    ],
+    "just": [
+      "tradeoff_be05e6d0d8",
+      "obj_116715fd08"
+    ],
+    "purpose": [
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "obj_415b44029e"
+    ],
+    "since": [
+      "pep_684",
+      "obj_116715fd08",
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "s": [
+      "rej_0f74f0e013",
+      "pep_703",
+      "obj_b5f8990603",
+      "pep_678",
+      "pep_525",
+      "obj_116715fd08"
+    ],
+    "want": [
+      "obj_116715fd08"
+    ],
+    "people": [
+      "pep_684",
+      "obj_116715fd08"
+    ],
+    "catch": [
+      "rej_da1540f4cb",
+      "obj_13a5f0c598",
+      "obj_116715fd08",
+      "obj_8777787a38"
+    ],
+    "turn": [
+      "obj_116715fd08"
+    ],
+    "traceback": [
+      "obj_116715fd08",
+      "pep_678"
+    ],
+    "is": [
+      "obj_abb50073c7",
+      "inv_0bb014549a",
+      "rej_da1540f4cb",
+      "obj_fa708db800",
+      "rej_d5370330ab",
+      "obj_fd0d8561d0",
+      "obj_1d6b0e133a",
+      "obj_116715fd08",
+      "rej_7043ea7601",
+      "pep_703",
+      "obj_13a5f0c598",
+      "pep_380",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152",
+      "pep_525",
+      "rej_c243f3dcf0",
+      "obj_62d41fc413",
+      "obj_420632871f",
+      "pep_554",
+      "obj_8777787a38",
+      "rej_c1da4c9fc0",
+      "pep_684",
+      "obj_7043ea7601",
+      "pep_492",
+      "pep_567",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_c1da4c9fc0",
+      "pep_3153",
+      "pep_3156",
+      "rej_0f74f0e013",
+      "obj_9c46eb1fac"
+    ],
+    "seen": [
+      "obj_116715fd08"
+    ],
+    "pro": [
+      "obj_116715fd08"
+    ],
+    "syntax": [
+      "rej_0f74f0e013",
+      "mech_74dba23031",
+      "pep_492",
+      "pep_530",
+      "pep_380",
+      "obj_415b44029e",
+      "obj_9c46eb1fac",
+      "pep_3152",
+      "mech_2366cd6311",
+      "pep_654",
+      "pep_525",
+      "rej_c243f3dcf0"
+    ],
+    "delegating": [
+      "obj_abb50073c7",
+      "rej_1420c38c46",
+      "mech_868562accb",
+      "pep_380",
+      "rej_abb50073c7"
+    ],
+    "subgenerator": [
+      "obj_abb50073c7",
+      "mech_868562accb",
+      "pep_380",
+      "rej_abb50073c7",
+      "mech_2366cd6311"
+    ],
+    "proposed": [
+      "pep_3156",
+      "pep_492",
+      "pep_567",
+      "pep_380",
+      "obj_9c46eb1fac",
+      "pep_3152",
+      "pep_525"
+    ],
+    "delegate": [
+      "mech_2366cd6311",
+      "pep_380"
+    ],
+    "part": [
+      "obj_0d9bbab633",
+      "pep_380"
+    ],
+    "operations": [
+      "mech_868562accb",
+      "pep_380"
+    ],
+    "allows": [
+      "pep_567",
+      "pep_380"
+    ],
+    "section": [
+      "obj_1d6b0e133a",
+      "tradeoff_be05e6d0d8",
+      "pep_380",
+      "obj_fd0d8561d0"
+    ],
+    "containing": [
+      "pep_380"
+    ],
+    "factored": [
+      "pep_380"
+    ],
+    "out": [
+      "obj_fd0d8561d0",
+      "obj_abb50073c7",
+      "pep_380",
+      "rej_abb50073c7"
+    ],
+    "placed": [
+      "pep_380"
+    ],
+    "additionally": [
+      "pep_380"
+    ],
+    "allowed": [
+      "pep_380"
+    ],
+    "return": [
+      "rej_da1540f4cb",
+      "rej_7043ea7601",
+      "rej_1420c38c46",
+      "rej_c1da4c9fc0",
+      "obj_7043ea7601",
+      "pep_380",
+      "obj_c1da4c9fc0",
+      "mech_af1271272d"
+    ],
+    "made": [
+      "pep_3152",
+      "obj_13a5f0c598",
+      "rej_c243f3dcf0",
+      "pep_380"
+    ],
+    "available": [
+      "pep_678",
+      "pep_554",
+      "pep_380",
+      "obj_995f48f548"
+    ],
+    "also": [
+      "tradeoff_be05e6d0d8",
+      "obj_fa708db800",
+      "pep_567",
+      "pep_380"
+    ],
+    "opens": [
+      "pep_380"
+    ],
+    "up": [
+      "obj_abb50073c7",
+      "obj_e933c4d3fe",
+      "pep_380",
+      "rej_abb50073c7",
+      "obj_0d9bbab633"
+    ],
+    "opportunities": [
+      "pep_380"
+    ],
+    "optimisation": [
+      "pep_380"
+    ],
+    "one": [
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "pep_554",
+      "pep_380"
+    ],
+    "re": [
+      "obj_abb50073c7",
+      "pep_678",
+      "pep_380",
+      "rej_abb50073c7"
+    ],
+    "produced": [
+      "pep_380"
+    ],
+    "from": [
+      "rej_dc4a7b18bd",
+      "tradeoff_be05e6d0d8",
+      "rej_1420c38c46",
+      "pep_3156",
+      "pep_554",
+      "rej_0f74f0e013",
+      "pep_703",
+      "obj_420632871f",
+      "obj_995f48f548",
+      "obj_dc4a7b18bd",
+      "obj_415b44029e",
+      "pep_3152",
+      "obj_0d9bbab633",
+      "mech_2366cd6311",
+      "rej_c243f3dcf0",
+      "mech_af1271272d"
+    ],
+    "delegation": [
+      "mech_868562accb",
+      "rej_01de47fb33"
+    ],
+    "allow": [
+      "pep_654",
+      "pep_3152",
+      "mech_af1271272d"
+    ],
+    "explicit": [
+      "inv_0bb014549a",
+      "tradeoff_be05e6d0d8"
+    ],
+    "better": [
+      "inv_0bb014549a",
+      "rej_01de47fb33"
+    ],
+    "ideas": [
+      "rej_da1540f4cb",
+      "rej_dc4a7b18bd",
+      "obj_79ae388375",
+      "rej_1420c38c46",
+      "rej_7043ea7601",
+      "rej_c1da4c9fc0",
+      "rej_79ae388375",
+      "rej_d5370330ab",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_1d6b0e133a"
+    ],
+    "were": [
+      "rej_79ae388375",
+      "obj_9c46eb1fac",
+      "obj_79ae388375"
+    ],
+    "discussed": [
+      "rej_79ae388375",
+      "obj_79ae388375"
+    ],
+    "rejected": [
+      "rej_da1540f4cb",
+      "rej_dc4a7b18bd",
+      "obj_79ae388375",
+      "rej_1420c38c46",
+      "rej_7043ea7601",
+      "rej_c1da4c9fc0",
+      "rej_79ae388375",
+      "rej_0f74f0e013",
+      "mech_04c62c2d57",
+      "rej_d5370330ab",
+      "rej_01de47fb33",
+      "rej_abb50073c7",
+      "obj_1d6b0e133a",
+      "rej_c243f3dcf0"
+    ],
+    "outside": [
+      "obj_dc4a7b18bd",
+      "rej_dc4a7b18bd",
+      "tradeoff_be05e6d0d8"
+    ],
+    "scope": [
+      "obj_dc4a7b18bd",
+      "rej_dc4a7b18bd"
+    ],
+    "proposal": [
+      "rej_dc4a7b18bd",
+      "pep_3156",
+      "pep_554",
+      "rej_0f74f0e013",
+      "pep_684",
+      "pep_492",
+      "pep_567",
+      "obj_dc4a7b18bd",
+      "pep_3152"
+    ],
+    "such": [
+      "rej_dc4a7b18bd",
+      "obj_13a5f0c598",
+      "rej_01de47fb33",
+      "obj_dc4a7b18bd",
+      "pep_3152"
+    ],
+    "usage": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "would": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "obj_8777787a38",
+      "pep_684",
+      "rej_abb50073c7",
+      "obj_fd0d8561d0",
+      "obj_9c46eb1fac",
+      "pep_3152"
+    ],
+    "incompatible": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "their": [
+      "obj_abb50073c7",
+      "obj_b5f8990603",
+      "rej_abb50073c7"
+    ],
+    "current": [
+      "obj_415b44029e",
+      "obj_abb50073c7",
+      "mech_db9da33826",
+      "rej_abb50073c7"
+    ],
+    "role": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "bail": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "clean": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "mechanism": [
+      "obj_abb50073c7",
+      "pep_3152",
+      "obj_420632871f",
+      "rej_abb50073c7"
+    ],
+    "require": [
+      "obj_fd0d8561d0",
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "closing": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_1420c38c46",
+      "rej_abb50073c7"
+    ],
+    "after": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "closed": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "resumed": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "instead": [
+      "obj_abb50073c7",
+      "rej_c243f3dcf0",
+      "rej_abb50073c7"
+    ],
+    "raising": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "acceptable": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "fail": [
+      "obj_abb50073c7",
+      "tradeoff_be05e6d0d8",
+      "rej_abb50073c7"
+    ],
+    "ensure": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "finalised": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "properly": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "case": [
+      "obj_abb50073c7",
+      "pep_567",
+      "rej_abb50073c7"
+    ],
+    "where": [
+      "obj_abb50073c7",
+      "pep_684",
+      "rej_abb50073c7"
+    ],
+    "being": [
+      "obj_abb50073c7",
+      "rej_da1540f4cb",
+      "rej_d5370330ab",
+      "rej_abb50073c7",
+      "pep_654"
+    ],
+    "called": [
+      "obj_abb50073c7",
+      "pep_3152",
+      "rej_abb50073c7"
+    ],
+    "cleanup": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "purposes": [
+      "obj_abb50073c7",
+      "rej_abb50073c7"
+    ],
+    "suggestion": [
+      "obj_c1da4c9fc0",
+      "rej_1420c38c46",
+      "rej_d5370330ab",
+      "rej_c1da4c9fc0"
+    ],
+    "if": [
+      "rej_1420c38c46",
+      "obj_8777787a38",
+      "rej_c1da4c9fc0",
+      "obj_c1da4c9fc0",
+      "obj_9c46eb1fac",
+      "pep_3152"
+    ],
+    "then": [
+      "rej_da1540f4cb",
+      "tradeoff_be05e6d0d8",
+      "rej_c1da4c9fc0",
+      "obj_13a5f0c598",
+      "rej_01de47fb33",
+      "obj_415b44029e",
+      "obj_c1da4c9fc0"
+    ],
+    "raise": [
+      "obj_c1da4c9fc0",
+      "pep_654",
+      "obj_420632871f",
+      "rej_c1da4c9fc0"
+    ],
+    "stopiteration": [
+      "obj_c1da4c9fc0",
+      "rej_1420c38c46",
+      "rej_c1da4c9fc0"
+    ],
+    "non": [
+      "obj_c1da4c9fc0",
+      "rej_c1da4c9fc0"
+    ],
+    "none": [
+      "obj_c1da4c9fc0",
+      "rej_c1da4c9fc0"
+    ],
+    "occurs": [
+      "obj_c1da4c9fc0",
+      "rej_c1da4c9fc0"
+    ],
+    "no": [
+      "pep_684",
+      "obj_7043ea7601",
+      "pep_567",
+      "rej_7043ea7601"
+    ],
+    "clear": [
+      "obj_7043ea7601",
+      "rej_7043ea7601",
+      "obj_b29db3b893"
+    ],
+    "reason": [
+      "obj_7043ea7601",
+      "rej_7043ea7601"
+    ],
+    "do": [
+      "obj_fa708db800",
+      "rej_7043ea7601",
+      "obj_420632871f",
+      "obj_7043ea7601",
+      "obj_e933c4d3fe",
+      "obj_b5f8990603",
+      "obj_62d41fc413"
+    ],
+    "so": [
+      "rej_da1540f4cb",
+      "rej_7043ea7601",
+      "obj_7043ea7601",
+      "rej_d5370330ab",
+      "pep_678",
+      "pep_3152"
+    ],
+    "ignoring": [
+      "obj_7043ea7601",
+      "rej_7043ea7601"
+    ],
+    "considered": [
+      "obj_1d6b0e133a",
+      "obj_7043ea7601",
+      "obj_420632871f",
+      "rej_7043ea7601"
+    ],
+    "error": [
+      "pep_3152",
+      "obj_7043ea7601",
+      "pep_678",
+      "rej_7043ea7601"
+    ],
+    "anywhere": [
+      "obj_7043ea7601",
+      "rej_7043ea7601"
+    ],
+    "else": [
+      "obj_7043ea7601",
+      "rej_7043ea7601"
+    ],
+    "there": [
+      "pep_567",
+      "rej_d5370330ab"
+    ],
+    "way": [
+      "pep_3152",
+      "rej_d5370330ab"
+    ],
+    "prevent": [
+      "rej_d5370330ab"
+    ],
+    "initial": [
+      "rej_d5370330ab"
+    ],
+    "call": [
+      "rej_da1540f4cb",
+      "rej_1420c38c46",
+      "rej_d5370330ab"
+    ],
+    "or": [
+      "tradeoff_be05e6d0d8",
+      "pep_567",
+      "rej_d5370330ab",
+      "rej_01de47fb33",
+      "obj_fd0d8561d0",
+      "obj_9c46eb1fac",
+      "pep_678"
+    ],
+    "substitute": [
+      "rej_d5370330ab"
+    ],
+    "specified": [
+      "rej_d5370330ab"
+    ],
+    "intention": [
+      "rej_d5370330ab"
+    ],
+    "support": [
+      "tradeoff_be05e6d0d8",
+      "pep_3156",
+      "pep_554",
+      "obj_8777787a38",
+      "pep_567",
+      "rej_d5370330ab",
+      "obj_995f48f548",
+      "pep_3153",
+      "pep_525",
+      "pep_530"
+    ],
+    "wrapped": [
+      "rej_d5370330ab"
+    ],
+    "performed": [
+      "rej_d5370330ab"
+    ],
+    "automatically": [
+      "rej_d5370330ab",
+      "obj_8777787a38"
+    ],
+    "subiterator": [
+      "rej_1420c38c46"
+    ],
+    "raises": [
+      "rej_1420c38c46"
+    ],
+    "feature": [
+      "rej_da1540f4cb",
+      "pep_684",
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "end": [
+      "rej_da1540f4cb",
+      "rej_01de47fb33"
+    ],
+    "stream": [
+      "rej_da1540f4cb"
+    ],
+    "sent": [
+      "rej_da1540f4cb"
+    ],
+    "signalled": [
+      "rej_da1540f4cb"
+    ],
+    "finish": [
+      "rej_da1540f4cb"
+    ],
+    "computation": [
+      "rej_da1540f4cb",
+      "rej_01de47fb33"
+    ],
+    "result": [
+      "rej_da1540f4cb",
+      "obj_9c46eb1fac",
+      "pep_684"
+    ],
+    "become": [
+      "rej_da1540f4cb",
+      "obj_420632871f"
+    ],
+    "signalling": [
+      "rej_01de47fb33"
+    ],
+    "consumer": [
+      "rej_01de47fb33"
+    ],
+    "addressed": [
+      "rej_01de47fb33"
+    ],
+    "other": [
+      "obj_8777787a38",
+      "tradeoff_be05e6d0d8",
+      "rej_01de47fb33"
+    ],
+    "means": [
+      "rej_01de47fb33"
+    ],
+    "sending": [
+      "rej_01de47fb33"
+    ],
+    "sentinel": [
+      "rej_01de47fb33"
+    ],
+    "throwing": [
+      "rej_01de47fb33"
+    ],
+    "agreed": [
+      "rej_01de47fb33"
+    ],
+    "upon": [
+      "rej_01de47fb33"
+    ],
+    "producer": [
+      "rej_01de47fb33"
+    ],
+    "detect": [
+      "rej_01de47fb33"
+    ],
+    "respond": [
+      "rej_01de47fb33"
+    ],
+    "finishing": [
+      "rej_01de47fb33"
+    ],
+    "returning": [
+      "rej_01de47fb33"
+    ],
+    "normally": [
+      "obj_420632871f",
+      "rej_01de47fb33"
+    ],
+    "scheme": [
+      "rej_01de47fb33"
+    ],
+    "behaves": [
+      "rej_01de47fb33"
+    ],
+    "correctly": [
+      "pep_567",
+      "rej_01de47fb33"
+    ],
+    "presence": [
+      "rej_01de47fb33"
+    ],
+    "proposals": [
+      "rej_c243f3dcf0",
+      "rej_0f74f0e013"
+    ],
+    "along": [
+      "rej_c243f3dcf0",
+      "pep_554"
+    ],
+    "lines": [
+      "rej_c243f3dcf0"
+    ],
+    "have": [
+      "obj_fa708db800",
+      "rej_0f74f0e013",
+      "pep_684",
+      "obj_13a5f0c598",
+      "obj_b29db3b893",
+      "rej_c243f3dcf0"
+    ],
+    "been": [
+      "pep_554",
+      "rej_c243f3dcf0",
+      "obj_0d9bbab633"
+    ],
+    "before": [
+      "obj_9c46eb1fac",
+      "rej_c243f3dcf0"
+    ],
+    "using": [
+      "pep_3148",
+      "pep_703",
+      "pep_530",
+      "mech_5ce9014549",
+      "mech_7d653e9c5f",
+      "obj_b29db3b893",
+      "rej_c243f3dcf0"
+    ],
+    "while": [
+      "obj_9c46eb1fac",
+      "rej_c243f3dcf0",
+      "tradeoff_be05e6d0d8",
+      "obj_995f48f548"
+    ],
+    "more": [
+      "tradeoff_be05e6d0d8",
+      "rej_0f74f0e013",
+      "pep_684",
+      "pep_492",
+      "obj_b5f8990603",
+      "obj_1d6b0e133a",
+      "rej_c243f3dcf0"
+    ],
+    "concise": [
+      "rej_c243f3dcf0"
+    ],
+    "could": [
+      "obj_9c46eb1fac",
+      "rej_c243f3dcf0"
+    ],
+    "argued": [
+      "rej_c243f3dcf0"
+    ],
+    "looks": [
+      "tradeoff_be05e6d0d8",
+      "rej_c243f3dcf0"
+    ],
+    "too": [
+      "rej_c243f3dcf0",
+      "obj_8777787a38"
+    ],
+    "ordinary": [
+      "rej_c243f3dcf0"
+    ],
+    "difference": [
+      "rej_c243f3dcf0",
+      "pep_567"
+    ],
+    "might": [
+      "rej_c243f3dcf0"
+    ],
+    "overlooked": [
+      "rej_c243f3dcf0"
+    ],
+    "reading": [
+      "rej_c243f3dcf0"
+    ],
+    "alternative": [
+      "mech_04c62c2d57",
+      "rej_c243f3dcf0",
+      "pep_554",
+      "rej_0f74f0e013"
+    ],
+    "author": [
+      "rej_0f74f0e013"
+    ],
+    "knowledge": [
+      "rej_0f74f0e013"
+    ],
+    "previous": [
+      "pep_678",
+      "rej_0f74f0e013"
+    ],
+    "focused": [
+      "rej_0f74f0e013"
+    ],
+    "only": [
+      "obj_420632871f",
+      "obj_8777787a38",
+      "rej_0f74f0e013",
+      "pep_567",
+      "obj_9c46eb1fac"
+    ],
+    "thereby": [
+      "rej_0f74f0e013"
+    ],
+    "suffered": [
+      "obj_995f48f548",
+      "rej_0f74f0e013"
+    ],
+    "criticism": [
+      "rej_0f74f0e013"
+    ],
+    "two": [
+      "tradeoff_be05e6d0d8",
+      "rej_0f74f0e013"
+    ],
+    "line": [
+      "rej_0f74f0e013"
+    ],
+    "loop": [
+      "pep_3156",
+      "rej_0f74f0e013",
+      "mech_53364c630c",
+      "mech_9b3bb7c7d2",
+      "obj_62d41fc413"
+    ],
+    "replace": [
+      "rej_0f74f0e013"
+    ],
+    "sufficiently": [
+      "obj_415b44029e",
+      "rej_0f74f0e013"
+    ],
+    "tiresome": [
+      "rej_0f74f0e013"
+    ],
+    "write": [
+      "pep_3153",
+      "obj_b5f8990603",
+      "rej_0f74f0e013"
+    ],
+    "justify": [
+      "rej_0f74f0e013"
+    ],
+    "dealing": [
+      "rej_0f74f0e013"
+    ],
+    "full": [
+      "rej_0f74f0e013"
+    ],
+    "provides": [
+      "pep_3153",
+      "rej_0f74f0e013"
+    ],
+    "considerably": [
+      "rej_0f74f0e013"
+    ],
+    "benefit": [
+      "rej_0f74f0e013"
+    ],
+    "futures": [
+      "pep_3148",
+      "mech_604efc08d8"
+    ],
+    "execute": [
+      "pep_3148"
+    ],
+    "computations": [
+      "pep_3148",
+      "mech_604efc08d8"
+    ],
+    "asynchronously": [
+      "obj_9c46eb1fac",
+      "pep_3148"
+    ],
+    "proposes": [
+      "pep_3148",
+      "pep_703",
+      "pep_567",
+      "pep_678",
+      "pep_654",
+      "pep_530"
+    ],
+    "design": [
+      "obj_9c46eb1fac",
+      "pep_3148"
+    ],
+    "package": [
+      "pep_3148",
+      "pep_3156"
+    ],
+    "facilitates": [
+      "pep_3148",
+      "pep_554"
+    ],
+    "evaluation": [
+      "pep_3148"
+    ],
+    "callables": [
+      "pep_3148"
+    ],
+    "threads": [
+      "pep_703",
+      "mech_7d653e9c5f",
+      "pep_3148"
+    ],
+    "processes": [
+      "pep_3148",
+      "mech_5ce9014549"
+    ],
+    "concurrent": [
+      "pep_492",
+      "mech_604efc08d8"
+    ],
+    "module": [
+      "pep_3156",
+      "pep_554",
+      "pep_567",
+      "obj_fd0d8561d0",
+      "obj_0d9bbab633",
+      "mech_604efc08d8",
+      "mech_9a59eab6d8",
+      "mech_44c347c340",
+      "mech_9b3bb7c7d2"
+    ],
+    "executing": [
+      "pep_703",
+      "mech_604efc08d8"
+    ],
+    "concurrently": [
+      "mech_6093299678",
+      "mech_604efc08d8"
+    ],
+    "threadpoolexecutor": [
+      "mech_7d653e9c5f"
+    ],
+    "executor": [
+      "mech_7d653e9c5f",
+      "mech_5ce9014549"
+    ],
+    "pool": [
+      "mech_7d653e9c5f",
+      "mech_5ce9014549"
+    ],
+    "processpoolexecutor": [
+      "mech_5ce9014549"
+    ],
+    "future": [
+      "mech_3c74010c7d",
+      "mech_b58cbaedeb"
+    ],
+    "object": [
+      "tradeoff_be05e6d0d8",
+      "mech_58dc7f3ffc",
+      "obj_fd0d8561d0",
+      "mech_3c74010c7d",
+      "obj_9c46eb1fac",
+      "mech_b58cbaedeb"
+    ],
+    "encapsulates": [
+      "mech_3c74010c7d"
+    ],
+    "asynchronous": [
+      "pep_525",
+      "pep_3156",
+      "mech_b9b0b046f6",
+      "pep_492",
+      "mech_7615d13367",
+      "pep_530",
+      "pep_567",
+      "mech_3c74010c7d",
+      "pep_3153",
+      "obj_9c46eb1fac",
+      "obj_0d9bbab633",
+      "mech_c260489031",
+      "mech_9b3bb7c7d2"
+    ],
+    "execution": [
+      "mech_3c74010c7d",
+      "obj_9c46eb1fac"
+    ],
+    "callable": [
+      "mech_3c74010c7d"
+    ],
+    "does": [
+      "obj_9c46eb1fac",
+      "obj_0d9bbab633"
+    ],
+    "any": [
+      "obj_9c46eb1fac",
+      "pep_567",
+      "tradeoff_be05e6d0d8"
+    ],
+    "changes": [
+      "tradeoff_be05e6d0d8",
+      "obj_8777787a38",
+      "pep_703",
+      "pep_684",
+      "obj_13a5f0c598",
+      "obj_9c46eb1fac"
+    ],
+    "language": [
+      "pep_654",
+      "obj_9c46eb1fac",
+      "obj_13a5f0c598",
+      "obj_8777787a38"
+    ],
+    "semantics": [
+      "obj_1d6b0e133a",
+      "obj_9c46eb1fac",
+      "pep_3152",
+      "obj_415b44029e"
+    ],
+    "special": [
+      "obj_9c46eb1fac",
+      "pep_3152"
+    ],
+    "introduced": [
+      "pep_525",
+      "obj_9c46eb1fac"
+    ],
+    "4": [
+      "obj_9c46eb1fac"
+    ],
+    "mark": [
+      "obj_9c46eb1fac"
+    ],
+    "method": [
+      "obj_9c46eb1fac",
+      "obj_62d41fc413"
+    ],
+    "calls": [
+      "obj_9c46eb1fac"
+    ],
+    "proxy": [
+      "obj_9c46eb1fac"
+    ],
+    "returned": [
+      "obj_9c46eb1fac"
+    ],
+    "operation": [
+      "obj_9c46eb1fac"
+    ],
+    "eagerly": [
+      "obj_9c46eb1fac"
+    ],
+    "evaluated": [
+      "obj_9c46eb1fac"
+    ],
+    "block": [
+      "obj_9c46eb1fac"
+    ],
+    "completed": [
+      "obj_9c46eb1fac"
+    ],
+    "io": [
+      "pep_3153",
+      "mech_b9b0b046f6",
+      "pep_3156"
+    ],
+    "rebooted": [
+      "pep_3156"
+    ],
+    "asyncio": [
+      "pep_3156",
+      "pep_567",
+      "mech_b58cbaedeb",
+      "mech_6093299678",
+      "mech_9b3bb7c7d2"
+    ],
+    "o": [
+      "obj_b5f8990603",
+      "mech_9b3bb7c7d2",
+      "pep_3156"
+    ],
+    "3": [
+      "pep_525",
+      "pep_3156"
+    ],
+    "starting": [
+      "pep_3156"
+    ],
+    "at": [
+      "pep_703",
+      "pep_3156",
+      "obj_8777787a38"
+    ],
+    "consider": [
+      "pep_3156"
+    ],
+    "concrete": [
+      "pep_3156"
+    ],
+    "missing": [
+      "pep_3156"
+    ],
+    "3153": [
+      "pep_3156"
+    ],
+    "includes": [
+      "pep_3156"
+    ],
+    "pluggable": [
+      "pep_3156"
+    ],
+    "event": [
+      "mech_53364c630c",
+      "mech_9b3bb7c7d2",
+      "pep_3156"
+    ],
+    "transport": [
+      "pep_3156"
+    ],
+    "abstractions": [
+      "mech_3f894a873b",
+      "pep_3156"
+    ],
+    "those": [
+      "pep_3153",
+      "tradeoff_be05e6d0d8",
+      "pep_3156"
+    ],
+    "twisted": [
+      "pep_3156"
+    ],
+    "higher": [
+      "pep_3156"
+    ],
+    "level": [
+      "pep_684",
+      "pep_3156",
+      "obj_b29db3b893"
+    ],
+    "scheduler": [
+      "pep_3156"
+    ],
+    "based": [
+      "pep_3152",
+      "pep_3156",
+      "obj_fd0d8561d0"
+    ],
+    "380": [
+      "pep_3152",
+      "pep_3156"
+    ],
+    "name": [
+      "pep_3156"
+    ],
+    "tasks": [
+      "mech_9b3bb7c7d2",
+      "pep_567",
+      "pep_492"
+    ],
+    "abstraction": [
+      "mech_53364c630c",
+      "mech_b9b0b046f6",
+      "pep_3153"
+    ],
+    "async": [
+      "pep_525",
+      "mech_5351ba2757",
+      "mech_bac8647ff9",
+      "mech_d18c500863",
+      "pep_492",
+      "mech_7615d13367",
+      "pep_530",
+      "mech_a11f131a11",
+      "mech_c85efe66f0",
+      "obj_e933c4d3fe",
+      "mech_04c62c2d57",
+      "mech_9b501ae67a",
+      "mech_048c12ab35",
+      "mech_53364c630c",
+      "mech_c260489031",
+      "mech_f29a1ae78d"
+    ],
+    "loops": [
+      "mech_53364c630c"
+    ],
+    "transports": [
+      "mech_3f894a873b"
+    ],
+    "protocols": [
+      "mech_3f894a873b"
+    ],
+    "networking": [
+      "mech_3f894a873b",
+      "obj_0d9bbab633"
+    ],
+    "task": [
+      "mech_6093299678",
+      "pep_567"
+    ],
+    "schedule": [
+      "mech_6093299678"
+    ],
+    "why": [
+      "obj_fa708db800"
+    ],
+    "proto": [
+      "obj_fa708db800"
+    ],
+    "argument": [
+      "obj_fa708db800"
+    ],
+    "are": [
+      "tradeoff_be05e6d0d8",
+      "obj_fa708db800",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "pep_492",
+      "pep_567",
+      "mech_1fab0c3c2c",
+      "obj_fd0d8561d0",
+      "obj_995f48f548",
+      "obj_415b44029e",
+      "pep_678",
+      "pep_3152"
+    ],
+    "family": [
+      "obj_fa708db800"
+    ],
+    "flag": [
+      "obj_fa708db800"
+    ],
+    "arguments": [
+      "obj_fa708db800"
+    ],
+    "getaddrinfo": [
+      "obj_fa708db800"
+    ],
+    "sometimes": [
+      "obj_fa708db800"
+    ],
+    "zero": [
+      "obj_fa708db800"
+    ],
+    "named": [
+      "obj_fa708db800"
+    ],
+    "constants": [
+      "obj_fa708db800"
+    ],
+    "whose": [
+      "obj_fa708db800"
+    ],
+    "we": [
+      "obj_420632871f",
+      "obj_8777787a38",
+      "obj_fd0d8561d0",
+      "obj_415b44029e",
+      "obj_b5f8990603",
+      "obj_1d6b0e133a",
+      "obj_62d41fc413"
+    ],
+    "need": [
+      "tradeoff_be05e6d0d8",
+      "obj_8777787a38",
+      "pep_492",
+      "obj_b5f8990603",
+      "obj_62d41fc413"
+    ],
+    "inquiry": [
+      "obj_62d41fc413"
+    ],
+    "tell": [
+      "obj_62d41fc413"
+    ],
+    "whether": [
+      "obj_1d6b0e133a",
+      "obj_62d41fc413"
+    ],
+    "process": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "pep_684",
+      "mech_44c347c340",
+      "obj_62d41fc413"
+    ],
+    "stopping": [
+      "obj_62d41fc413"
+    ],
+    "socket": [
+      "obj_b5f8990603"
+    ],
+    "methods": [
+      "obj_b5f8990603"
+    ],
+    "e": [
+      "obj_e933c4d3fe",
+      "obj_b5f8990603",
+      "pep_567"
+    ],
+    "g": [
+      "obj_e933c4d3fe",
+      "obj_b5f8990603",
+      "pep_567"
+    ],
+    "perhaps": [
+      "obj_b5f8990603"
+    ],
+    "others": [
+      "obj_b5f8990603"
+    ],
+    "like": [
+      "tradeoff_be05e6d0d8",
+      "obj_b5f8990603",
+      "obj_8777787a38",
+      "obj_fd0d8561d0"
+    ],
+    "guess": [
+      "obj_b5f8990603"
+    ],
+    "users": [
+      "pep_684",
+      "obj_b5f8990603"
+    ],
+    "own": [
+      "obj_b5f8990603"
+    ],
+    "rocket": [
+      "obj_b5f8990603"
+    ],
+    "science": [
+      "obj_b5f8990603"
+    ],
+    "await": [
+      "mech_58dc7f3ffc",
+      "mech_04c62c2d57",
+      "pep_492",
+      "pep_525",
+      "pep_530"
+    ],
+    "growth": [
+      "pep_492"
+    ],
+    "internet": [
+      "pep_492"
+    ],
+    "general": [
+      "pep_492"
+    ],
+    "connectivity": [
+      "pep_492"
+    ],
+    "triggered": [
+      "pep_492"
+    ],
+    "proportionate": [
+      "pep_492"
+    ],
+    "responsive": [
+      "pep_492"
+    ],
+    "scalable": [
+      "pep_492"
+    ],
+    "aims": [
+      "pep_492"
+    ],
+    "answer": [
+      "pep_492"
+    ],
+    "making": [
+      "pep_703",
+      "pep_492"
+    ],
+    "writing": [
+      "pep_3152",
+      "pep_492"
+    ],
+    "explicitly": [
+      "pep_492"
+    ],
+    "easier": [
+      "pep_492"
+    ],
+    "pythonic": [
+      "pep_492"
+    ],
+    "make": [
+      "pep_703",
+      "pep_492",
+      "pep_678"
+    ],
+    "proper": [
+      "pep_492"
+    ],
+    "standalone": [
+      "pep_492"
+    ],
+    "supporting": [
+      "pep_492"
+    ],
+    "ultimate": [
+      "pep_492"
+    ],
+    "goal": [
+      "pep_3153",
+      "pep_492"
+    ],
+    "help": [
+      "pep_492",
+      "obj_995f48f548"
+    ],
+    "establish": [
+      "pep_492"
+    ],
+    "common": [
+      "pep_492"
+    ],
+    "easily": [
+      "pep_3152",
+      "pep_492"
+    ],
+    "approachable": [
+      "pep_492"
+    ],
+    "mental": [
+      "pep_492"
+    ],
+    "model": [
+      "pep_492"
+    ],
+    "programming": [
+      "pep_492"
+    ],
+    "synchronous": [
+      "pep_492"
+    ],
+    "possible": [
+      "obj_1d6b0e133a",
+      "pep_3152",
+      "pep_492"
+    ],
+    "assumes": [
+      "pep_492"
+    ],
+    "sch": [
+      "pep_492"
+    ],
+    "def": [
+      "mech_d18c500863",
+      "mech_9b501ae67a"
+    ],
+    "define": [
+      "pep_3152",
+      "mech_9b501ae67a"
+    ],
+    "native": [
+      "mech_6ff30aa5c0",
+      "pep_525",
+      "pep_530",
+      "mech_9b501ae67a"
+    ],
+    "coroutine": [
+      "mech_6ff30aa5c0",
+      "mech_9b501ae67a"
+    ],
+    "awaitable": [
+      "mech_58dc7f3ffc"
+    ],
+    "iteration": [
+      "mech_7615d13367"
+    ],
+    "context": [
+      "mech_5351ba2757",
+      "mech_bac8647ff9",
+      "mech_834f2b2983",
+      "pep_567",
+      "mech_ea7792a26f",
+      "mech_8bc8d0406b",
+      "mech_9a59eab6d8",
+      "mech_c260489031",
+      "mech_db9da33826"
+    ],
+    "managers": [
+      "mech_c260489031",
+      "pep_567"
+    ],
+    "type": [
+      "obj_8777787a38",
+      "obj_13a5f0c598",
+      "obj_415b44029e",
+      "mech_6ff30aa5c0",
+      "mech_8bc8d0406b",
+      "pep_3152",
+      "pep_654"
+    ],
+    "distinct": [
+      "mech_6ff30aa5c0"
+    ],
+    "manager": [
+      "mech_5351ba2757",
+      "mech_bac8647ff9"
+    ],
+    "492": [
+      "pep_525",
+      "pep_530"
+    ],
+    "5": [
+      "pep_684",
+      "pep_525",
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "extend": [
+      "pep_525",
+      "obj_8777787a38"
+    ],
+    "capabilities": [
+      "pep_525",
+      "tradeoff_be05e6d0d8",
+      "obj_995f48f548"
+    ],
+    "adding": [
+      "pep_703",
+      "pep_525"
+    ],
+    "sys": [
+      "mech_c85efe66f0"
+    ],
+    "hooks": [
+      "mech_c85efe66f0"
+    ],
+    "finalization": [
+      "mech_c85efe66f0"
+    ],
+    "backwards": [
+      "obj_1d6b0e133a",
+      "inv_071aa09ed2"
+    ],
+    "compatibility": [
+      "inv_071aa09ed2"
+    ],
+    "comprehensions": [
+      "pep_530",
+      "mech_048c12ab35"
+    ],
+    "525": [
+      "pep_530"
+    ],
+    "add": [
+      "pep_530",
+      "pep_678",
+      "obj_415b44029e"
+    ],
+    "versions": [
+      "pep_530"
+    ],
+    "set": [
+      "pep_530",
+      "pep_567"
+    ],
+    "dict": [
+      "pep_530"
+    ],
+    "expressions": [
+      "pep_530"
+    ],
+    "variables": [
+      "mech_9a59eab6d8",
+      "pep_567"
+    ],
+    "contextvars": [
+      "mech_9a59eab6d8",
+      "pep_567"
+    ],
+    "cpython": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "pep_703",
+      "pep_684",
+      "pep_567",
+      "mech_93b0c1fffd",
+      "obj_995f48f548"
+    ],
+    "c": [
+      "pep_554",
+      "tradeoff_be05e6d0d8",
+      "inv_93de3db698",
+      "pep_567"
+    ],
+    "apis": [
+      "pep_567"
+    ],
+    "thread": [
+      "pep_703",
+      "tradeoff_be05e6d0d8",
+      "pep_567",
+      "obj_fd0d8561d0"
+    ],
+    "local": [
+      "pep_567"
+    ],
+    "storage": [
+      "pep_567"
+    ],
+    "tls": [
+      "pep_567"
+    ],
+    "unlike": [
+      "pep_567"
+    ],
+    "keeping": [
+      "pep_567"
+    ],
+    "track": [
+      "pep_567"
+    ],
+    "per": [
+      "pep_684",
+      "mech_fcb57343b1",
+      "pep_567",
+      "obj_fd0d8561d0"
+    ],
+    "simplified": [
+      "pep_567"
+    ],
+    "version": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "pep_567",
+      "obj_995f48f548"
+    ],
+    "550": [
+      "pep_567"
+    ],
+    "key": [
+      "pep_567"
+    ],
+    "concerned": [
+      "pep_567"
+    ],
+    "solving": [
+      "pep_567"
+    ],
+    "modifications": [
+      "pep_567"
+    ],
+    "built": [
+      "pep_567"
+    ],
+    "types": [
+      "obj_13a5f0c598",
+      "pep_567",
+      "obj_8777787a38"
+    ],
+    "interpreter": [
+      "tradeoff_be05e6d0d8",
+      "mech_1429617617",
+      "pep_554",
+      "pep_703",
+      "mech_7fab380dcc",
+      "pep_684",
+      "pep_567",
+      "obj_995f48f548",
+      "obj_fd0d8561d0",
+      "obj_415b44029e",
+      "mech_fcb57343b1",
+      "mech_0fceb3f7db"
+    ],
+    "strictly": [
+      "pep_567"
+    ],
+    "related": [
+      "pep_567"
+    ],
+    "contextvar": [
+      "mech_8bc8d0406b"
+    ],
+    "variable": [
+      "mech_8bc8d0406b"
+    ],
+    "mapping": [
+      "mech_ea7792a26f"
+    ],
+    "copy": [
+      "mech_db9da33826"
+    ],
+    "describes": [
+      "pep_3153",
+      "pep_3152",
+      "pep_678"
+    ],
+    "standard": [
+      "pep_3153",
+      "tradeoff_be05e6d0d8",
+      "pep_654",
+      "obj_0d9bbab633"
+    ],
+    "library": [
+      "pep_3153",
+      "obj_13a5f0c598",
+      "obj_420632871f",
+      "obj_0d9bbab633"
+    ],
+    "reach": [
+      "pep_3153"
+    ],
+    "implemented": [
+      "pep_3153"
+    ],
+    "many": [
+      "pep_3153"
+    ],
+    "different": [
+      "pep_3153",
+      "obj_415b44029e"
+    ],
+    "backends": [
+      "pep_3153"
+    ],
+    "target": [
+      "pep_3153"
+    ],
+    "developers": [
+      "pep_3153"
+    ],
+    "portable": [
+      "pep_3153"
+    ],
+    "between": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "mech_7fab380dcc",
+      "obj_fd0d8561d0",
+      "pep_3153"
+    ],
+    "superseded": [
+      "mech_b9b0b046f6"
+    ],
+    "api": [
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "pep_554",
+      "inv_93de3db698",
+      "obj_0d9bbab633"
+    ],
+    "stability": [
+      "inv_93de3db698"
+    ],
+    "despite": [
+      "obj_0d9bbab633"
+    ],
+    "having": [
+      "obj_0d9bbab633"
+    ],
+    "long": [
+      "obj_0d9bbab633"
+    ],
+    "time": [
+      "pep_703",
+      "obj_0d9bbab633"
+    ],
+    "asyncore": [
+      "obj_0d9bbab633"
+    ],
+    "suffers": [
+      "obj_0d9bbab633"
+    ],
+    "fundamental": [
+      "obj_0d9bbab633"
+    ],
+    "flaws": [
+      "obj_0d9bbab633"
+    ],
+    "following": [
+      "pep_678",
+      "obj_0d9bbab633"
+    ],
+    "inflexible": [
+      "obj_0d9bbab633"
+    ],
+    "stand": [
+      "obj_0d9bbab633"
+    ],
+    "expectations": [
+      "obj_0d9bbab633"
+    ],
+    "modern": [
+      "obj_0d9bbab633"
+    ],
+    "multiple": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "mech_94d6435ed3",
+      "pep_703",
+      "pep_684",
+      "obj_995f48f548",
+      "mech_45a8e507b6",
+      "pep_654",
+      "mech_44c347c340"
+    ],
+    "interpreters": [
+      "tradeoff_be05e6d0d8",
+      "pep_554",
+      "mech_7fab380dcc",
+      "pep_684",
+      "obj_995f48f548",
+      "obj_fd0d8561d0",
+      "obj_b29db3b893",
+      "mech_44c347c340"
+    ],
+    "stdlib": [
+      "obj_bb5a8e0585",
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "supported": [
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "aka": [
+      "pep_554"
+    ],
+    "subinterpreters": [
+      "tradeoff_be05e6d0d8",
+      "pep_554"
+    ],
+    "1997": [
+      "pep_684",
+      "pep_554"
+    ],
+    "operate": [
+      "pep_554"
+    ],
+    "relative": [
+      "pep_554"
+    ],
+    "isolation": [
+      "pep_684",
+      "tradeoff_be05e6d0d8",
+      "mech_1429617617",
+      "pep_554"
+    ],
+    "novel": [
+      "pep_554"
+    ],
+    "approaches": [
+      "pep_554"
+    ],
+    "concurrency": [
+      "pep_554"
+    ],
+    "exposes": [
+      "pep_554"
+    ],
+    "basic": [
+      "pep_554"
+    ],
+    "functionality": [
+      "pep_554",
+      "obj_995f48f548"
+    ],
+    "already": [
+      "pep_554"
+    ],
+    "provided": [
+      "pep_554"
+    ],
+    "communicating": [
+      "pep_554"
+    ],
+    "especially": [
+      "pep_554"
+    ],
+    "relev": [
+      "pep_554"
+    ],
+    "instance": [
+      "mech_0fceb3f7db"
+    ],
+    "inter": [
+      "mech_7fab380dcc"
+    ],
+    "channels": [
+      "mech_7fab380dcc"
+    ],
+    "communication": [
+      "mech_7fab380dcc"
+    ],
+    "increasing": [
+      "obj_995f48f548"
+    ],
+    "levels": [
+      "obj_995f48f548"
+    ],
+    "potential": [
+      "obj_995f48f548"
+    ],
+    "powerful": [
+      "obj_995f48f548"
+    ],
+    "tool": [
+      "obj_995f48f548"
+    ],
+    "neglect": [
+      "obj_995f48f548"
+    ],
+    "readily": [
+      "obj_995f48f548"
+    ],
+    "directly": [
+      "obj_995f48f548"
+    ],
+    "exposing": [
+      "obj_995f48f548"
+    ],
+    "existing": [
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "obj_995f48f548"
+    ],
+    "will": [
+      "pep_684",
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f",
+      "obj_995f48f548"
+    ],
+    "reverse": [
+      "obj_995f48f548"
+    ],
+    "situation": [
+      "obj_995f48f548"
+    ],
+    "trade": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "off": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "models": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "still": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "single": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "point": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "view": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "world": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "hence": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "doesn": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "t": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "place": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "extra": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "demands": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "underlying": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "os": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "beyond": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "required": [
+      "tradeoff_be05e6d0d8",
+      "obj_8777787a38"
+    ],
+    "run": [
+      "pep_703",
+      "pep_684",
+      "tradeoff_be05e6d0d8"
+    ],
+    "gives": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "much": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "stricter": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "including": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "isolating": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "globals": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "extension": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "modules": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "comes": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "ipc": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "gil": [
+      "tradeoff_be05e6d0d8",
+      "pep_703",
+      "pep_684",
+      "mech_93b0c1fffd",
+      "mech_fcb57343b1"
+    ],
+    "however": [
+      "pep_684",
+      "obj_13a5f0c598",
+      "pep_3152"
+    ],
+    "always": [
+      "pep_684"
+    ],
+    "shared": [
+      "pep_684"
+    ],
+    "significant": [
+      "pep_684"
+    ],
+    "amount": [
+      "pep_684"
+    ],
+    "global": [
+      "pep_703",
+      "pep_684",
+      "tradeoff_be05e6d0d8",
+      "obj_fd0d8561d0"
+    ],
+    "state": [
+      "pep_684",
+      "mech_1429617617",
+      "tradeoff_be05e6d0d8",
+      "obj_fd0d8561d0"
+    ],
+    "source": [
+      "pep_684"
+    ],
+    "bugs": [
+      "pep_684"
+    ],
+    "growing": [
+      "pep_684"
+    ],
+    "impact": [
+      "pep_684"
+    ],
+    "furthermore": [
+      "pep_684",
+      "obj_13a5f0c598"
+    ],
+    "sufficient": [
+      "pep_684"
+    ],
+    "facilitate": [
+      "pep_684"
+    ],
+    "true": [
+      "pep_684"
+    ],
+    "multi": [
+      "pep_703",
+      "pep_684",
+      "obj_e933c4d3fe"
+    ],
+    "core": [
+      "pep_703",
+      "pep_684",
+      "obj_e933c4d3fe"
+    ],
+    "parallelism": [
+      "pep_684"
+    ],
+    "longer": [
+      "pep_684"
+    ],
+    "share": [
+      "pep_684"
+    ],
+    "outlined": [
+      "pep_684"
+    ],
+    "pyinterpreterstate": [
+      "mech_1429617617"
+    ],
+    "fit": [
+      "obj_bb5a8e0585"
+    ],
+    "runtime": [
+      "obj_fd0d8561d0",
+      "obj_bb5a8e0585"
+    ],
+    "give": [
+      "obj_e933c4d3fe"
+    ],
+    "nothing": [
+      "obj_e933c4d3fe"
+    ],
+    "even": [
+      "obj_b29db3b893"
+    ],
+    "2014": [
+      "obj_b29db3b893"
+    ],
+    "was": [
+      "obj_b29db3b893"
+    ],
+    "fairly": [
+      "obj_b29db3b893"
+    ],
+    "solution": [
+      "obj_b29db3b893"
+    ],
+    "isolated": [
+      "obj_b29db3b893"
+    ],
+    "did": [
+      "obj_b29db3b893"
+    ],
+    "high": [
+      "obj_b29db3b893"
+    ],
+    "technical": [
+      "obj_b29db3b893"
+    ],
+    "risk": [
+      "obj_b29db3b893"
+    ],
+    "most": [
+      "obj_b29db3b893"
+    ],
+    "work": [
+      "obj_b29db3b893"
+    ],
+    "worth": [
+      "obj_b29db3b893"
+    ],
+    "doing": [
+      "obj_b29db3b893"
+    ],
+    "anyway": [
+      "obj_b29db3b893"
+    ],
+    "downside": [
+      "obj_b29db3b893"
+    ],
+    "volume": [
+      "obj_b29db3b893"
+    ],
+    "done": [
+      "obj_13a5f0c598",
+      "obj_420632871f",
+      "obj_b29db3b893"
+    ],
+    "okay": [
+      "obj_fd0d8561d0"
+    ],
+    "mem": [
+      "tradeoff_be05e6d0d8",
+      "obj_fd0d8561d0"
+    ],
+    "allocators": [
+      "tradeoff_be05e6d0d8",
+      "obj_fd0d8561d0"
+    ],
+    "safe": [
+      "pep_703",
+      "tradeoff_be05e6d0d8",
+      "obj_fd0d8561d0"
+    ],
+    "how": [
+      "obj_fd0d8561d0"
+    ],
+    "tracemalloc": [
+      "obj_fd0d8561d0"
+    ],
+    "relate": [
+      "obj_fd0d8561d0"
+    ],
+    "faulthandler": [
+      "obj_fd0d8561d0"
+    ],
+    "limited": [
+      "obj_fd0d8561d0"
+    ],
+    "main": [
+      "obj_fd0d8561d0"
+    ],
+    "signal": [
+      "obj_fd0d8561d0"
+    ],
+    "leak": [
+      "obj_fd0d8561d0"
+    ],
+    "protected": [
+      "obj_fd0d8561d0"
+    ],
+    "granular": [
+      "obj_fd0d8561d0"
+    ],
+    "lock": [
+      "pep_703",
+      "obj_fd0d8561d0"
+    ],
+    "split": [
+      "obj_fd0d8561d0"
+    ],
+    "informational": [
+      "obj_fd0d8561d0"
+    ],
+    "relevant": [
+      "obj_fd0d8561d0"
+    ],
+    "info": [
+      "obj_fd0d8561d0"
+    ],
+    "consolidating": [
+      "obj_fd0d8561d0"
+    ],
+    "likely": [
+      "obj_fd0d8561d0"
+    ],
+    "works": [
+      "obj_fd0d8561d0"
+    ],
+    "und": [
+      "obj_fd0d8561d0"
+    ],
+    "practice": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "releasing": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "extensions": [
+      "pep_654",
+      "tradeoff_be05e6d0d8"
+    ],
+    "import": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "see": [
+      "obj_1d6b0e133a",
+      "tradeoff_be05e6d0d8"
+    ],
+    "next": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "may": [
+      "tradeoff_be05e6d0d8",
+      "pep_678"
+    ],
+    "now": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "susceptible": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "data": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "races": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "combination": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "optional": [
+      "pep_703"
+    ],
+    "prevents": [
+      "pep_703"
+    ],
+    "obstacle": [
+      "pep_703"
+    ],
+    "cpus": [
+      "pep_703"
+    ],
+    "efficiently": [
+      "pep_703"
+    ],
+    "build": [
+      "pep_703",
+      "tradeoff_be05e6d0d8"
+    ],
+    "configuration": [
+      "pep_703"
+    ],
+    "disable": [
+      "pep_703"
+    ],
+    "let": [
+      "pep_703"
+    ],
+    "without": [
+      "pep_703",
+      "tradeoff_be05e6d0d8",
+      "obj_13a5f0c598",
+      "mech_93b0c1fffd"
+    ],
+    "necessary": [
+      "pep_703"
+    ],
+    "needed": [
+      "pep_703",
+      "tradeoff_be05e6d0d8",
+      "obj_420632871f"
+    ],
+    "free": [
+      "mech_be867f1520",
+      "mech_93b0c1fffd"
+    ],
+    "threaded": [
+      "mech_93b0c1fffd"
+    ],
+    "running": [
+      "mech_93b0c1fffd"
+    ],
+    "biased": [
+      "tradeoff_be05e6d0d8",
+      "mech_be867f1520"
+    ],
+    "reference": [
+      "tradeoff_be05e6d0d8",
+      "mech_be867f1520"
+    ],
+    "counting": [
+      "tradeoff_be05e6d0d8",
+      "mech_be867f1520"
+    ],
+    "refcounting": [
+      "mech_be867f1520"
+    ],
+    "optimization": [
+      "mech_be867f1520"
+    ],
+    "threading": [
+      "mech_be867f1520"
+    ],
+    "immortal": [
+      "mech_1fab0c3c2c"
+    ],
+    "objects": [
+      "mech_1fab0c3c2c",
+      "pep_678"
+    ],
+    "never": [
+      "mech_1fab0c3c2c"
+    ],
+    "deallocated": [
+      "mech_1fab0c3c2c"
+    ],
+    "performance": [
+      "inv_4a1898716e"
+    ],
+    "builds": [
+      "tradeoff_be05e6d0d8",
+      "pep_3152"
+    ],
+    "abi": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "compatible": [
+      "obj_1d6b0e133a",
+      "tradeoff_be05e6d0d8"
+    ],
+    "stable": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "due": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "header": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "rebuilt": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "specifically": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "rely": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "protect": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "additional": [
+      "tradeoff_be05e6d0d8",
+      "mech_834f2b2983"
+    ],
+    "locking": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "remain": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "borrowed": [
+      "tradeoff_be05e6d0d8"
+    ],
+    "groups": [
+      "obj_420632871f",
+      "obj_8777787a38",
+      "mech_74dba23031",
+      "obj_415b44029e",
+      "pep_654"
+    ],
+    "except": [
+      "obj_420632871f",
+      "mech_74dba23031",
+      "obj_1d6b0e133a",
+      "obj_415b44029e",
+      "pep_654"
+    ],
+    "document": [
+      "pep_654"
+    ],
+    "programs": [
+      "pep_654"
+    ],
+    "handle": [
+      "pep_654",
+      "obj_13a5f0c598",
+      "obj_8777787a38",
+      "mech_74dba23031"
+    ],
+    "unrelated": [
+      "pep_654"
+    ],
+    "exceptions": [
+      "mech_94d6435ed3",
+      "obj_8777787a38",
+      "obj_13a5f0c598",
+      "mech_834f2b2983",
+      "pep_678",
+      "mech_45a8e507b6",
+      "pep_654",
+      "mech_2653fd7e54"
+    ],
+    "simultaneously": [
+      "pep_654"
+    ],
+    "exceptiongroup": [
+      "mech_45a8e507b6",
+      "pep_654",
+      "pep_678",
+      "obj_415b44029e"
+    ],
+    "group": [
+      "mech_45a8e507b6",
+      "pep_654",
+      "mech_94d6435ed3",
+      "obj_8777787a38"
+    ],
+    "propagated": [
+      "pep_654"
+    ],
+    "together": [
+      "mech_45a8e507b6",
+      "pep_654",
+      "obj_13a5f0c598",
+      "mech_94d6435ed3"
+    ],
+    "handling": [
+      "pep_654",
+      "obj_420632871f",
+      "obj_8777787a38",
+      "obj_415b44029e"
+    ],
+    "exceptiongroups": [
+      "pep_654"
+    ],
+    "baseexceptiongroup": [
+      "mech_94d6435ed3"
+    ],
+    "base": [
+      "mech_94d6435ed3"
+    ],
+    "grouping": [
+      "obj_13a5f0c598"
+    ],
+    "several": [
+      "obj_13a5f0c598"
+    ],
+    "simply": [
+      "obj_13a5f0c598"
+    ],
+    "creating": [
+      "obj_13a5f0c598"
+    ],
+    "container": [
+      "obj_13a5f0c598"
+    ],
+    "trio": [
+      "obj_13a5f0c598"
+    ],
+    "2": [
+      "obj_13a5f0c598"
+    ],
+    "example": [
+      "obj_13a5f0c598"
+    ],
+    "technique": [
+      "obj_13a5f0c598"
+    ],
+    "multierror": [
+      "obj_13a5f0c598"
+    ],
+    "9": [
+      "obj_13a5f0c598"
+    ],
+    "approach": [
+      "obj_13a5f0c598"
+    ],
+    "requires": [
+      "obj_13a5f0c598"
+    ],
+    "calling": [
+      "obj_13a5f0c598",
+      "pep_3152"
+    ],
+    "inspect": [
+      "obj_13a5f0c598"
+    ],
+    "determine": [
+      "obj_13a5f0c598"
+    ],
+    "errors": [
+      "obj_13a5f0c598"
+    ],
+    "had": [
+      "obj_13a5f0c598"
+    ],
+    "occurred": [
+      "obj_13a5f0c598",
+      "pep_678"
+    ],
+    "extract": [
+      "obj_13a5f0c598"
+    ],
+    "ones": [
+      "obj_13a5f0c598"
+    ],
+    "wants": [
+      "obj_13a5f0c598"
+    ],
+    "reraise": [
+      "obj_13a5f0c598"
+    ],
+    "rest": [
+      "obj_13a5f0c598"
+    ],
+    "impor": [
+      "obj_13a5f0c598"
+    ],
+    "order": [
+      "obj_8777787a38"
+    ],
+    "style": [
+      "obj_8777787a38"
+    ],
+    "mechanisms": [
+      "obj_8777787a38"
+    ],
+    "very": [
+      "obj_8777787a38"
+    ],
+    "least": [
+      "obj_8777787a38"
+    ],
+    "able": [
+      "obj_8777787a38"
+    ],
+    "contains": [
+      "obj_8777787a38"
+    ],
+    "choose": [
+      "obj_8777787a38"
+    ],
+    "reraised": [
+      "obj_8777787a38"
+    ],
+    "otherwise": [
+      "pep_3152",
+      "obj_8777787a38"
+    ],
+    "easy": [
+      "obj_8777787a38"
+    ],
+    "user": [
+      "obj_8777787a38"
+    ],
+    "inadvertently": [
+      "obj_8777787a38"
+    ],
+    "swallow": [
+      "obj_8777787a38"
+    ],
+    "modify": [
+      "obj_1d6b0e133a",
+      "obj_415b44029e"
+    ],
+    "manner": [
+      "obj_1d6b0e133a"
+    ],
+    "found": [
+      "obj_1d6b0e133a"
+    ],
+    "builtin": [
+      "pep_678",
+      "obj_415b44029e"
+    ],
+    "desired": [
+      "pep_3152",
+      "obj_415b44029e"
+    ],
+    "proposing": [
+      "obj_415b44029e"
+    ],
+    "behavior": [
+      "obj_415b44029e"
+    ],
+    "our": [
+      "obj_420632871f"
+    ],
+    "premise": [
+      "obj_420632871f"
+    ],
+    "selectively": [
+      "obj_420632871f"
+    ],
+    "expect": [
+      "obj_420632871f"
+    ],
+    "default": [
+      "obj_420632871f"
+    ],
+    "decision": [
+      "obj_420632871f"
+    ],
+    "needs": [
+      "obj_420632871f"
+    ],
+    "carefully": [
+      "obj_420632871f"
+    ],
+    "regarded": [
+      "obj_420632871f"
+    ],
+    "breaking": [
+      "obj_420632871f"
+    ],
+    "change": [
+      "obj_420632871f"
+    ],
+    "introducing": [
+      "obj_420632871f"
+    ],
+    "than": [
+      "obj_420632871f"
+    ],
+    "modifying": [
+      "obj_420632871f"
+    ],
+    "enriching": [
+      "mech_834f2b2983",
+      "pep_678"
+    ],
+    "notes": [
+      "mech_2653fd7e54",
+      "pep_678"
+    ],
+    "typically": [
+      "pep_678"
+    ],
+    "initialized": [
+      "pep_678"
+    ],
+    "message": [
+      "pep_678"
+    ],
+    "further": [
+      "pep_678"
+    ],
+    "information": [
+      "pep_678"
+    ],
+    "caught": [
+      "pep_678"
+    ],
+    "included": [
+      "pep_678"
+    ],
+    "baseexception": [
+      "pep_678"
+    ],
+    "note": [
+      "pep_678"
+    ],
+    "attribute": [
+      "pep_678"
+    ],
+    "holding": [
+      "pep_678"
+    ],
+    "added": [
+      "pep_678"
+    ],
+    "update": [
+      "pep_678"
+    ],
+    "formatting": [
+      "pep_678"
+    ],
+    "include": [
+      "pep_678"
+    ],
+    "formatted": [
+      "pep_678"
+    ],
+    "string": [
+      "pep_678"
+    ],
+    "particularly": [
+      "pep_678"
+    ],
+    "useful": [
+      "pep_678"
+    ],
+    "relation": [
+      "pep_678"
+    ],
+    "654": [
+      "pep_678"
+    ],
+    "workarounds": [
+      "pep_678"
+    ],
+    "ineffectiv": [
+      "pep_678"
+    ],
+    "attach": [
+      "mech_2653fd7e54"
+    ],
+    "arbitrary": [
+      "mech_2653fd7e54"
+    ],
+    "enrichment": [
+      "mech_834f2b2983"
+    ],
+    "cofunctions": [
+      "pep_3152",
+      "mech_04c62c2d57"
+    ],
+    "defining": [
+      "pep_3152"
+    ],
+    "cofunction": [
+      "pep_3152"
+    ],
+    "designed": [
+      "pep_3152"
+    ],
+    "provide": [
+      "pep_3152"
+    ],
+    "streamlined": [
+      "pep_3152"
+    ],
+    "early": [
+      "pep_3152"
+    ],
+    "detection": [
+      "pep_3152"
+    ],
+    "certain": [
+      "pep_3152"
+    ],
+    "kinds": [
+      "pep_3152"
+    ],
+    "tend": [
+      "pep_3152"
+    ],
+    "cause": [
+      "pep_3152"
+    ],
+    "hard": [
+      "pep_3152"
+    ],
+    "diagnose": [
+      "pep_3152"
+    ],
+    "symptoms": [
+      "pep_3152"
+    ],
+    "described": [
+      "pep_3152"
+    ],
+    "terms": [
+      "pep_3152"
+    ],
+    "implement": [
+      "pep_3152"
+    ],
+    "independently": [
+      "pep_3152"
+    ]
+  }
+}
